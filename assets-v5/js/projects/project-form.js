@@ -1,22 +1,22 @@
 /* Campos de proyecto reutilizables (plantilla tpl-project-fields): nombre, descripción y portada.
    Los usan «Crear proyecto» y «Editar proyecto»; cada uno con su prefijo de id. */
-import { $, esc, focusLater } from '../util.js';
+import { $, esc, focusLater, token } from '../util.js';
 import { check, setFieldError, setWarning, validateLive } from '../ui/forms.js';
 import { NAME_MAX } from './projects.js';
 
-const DESCRIPTION_MAX = 150;
+const DESCRIPTION_MAX = Number(token('dominio-proyecto-descripcion-max'));
 const RULES = {
   Name: v => !v.trim() ? 'El nombre del proyecto es obligatorio.' : v.length > NAME_MAX ? `Usa máximo ${NAME_MAX} caracteres.` : '',
   Description: v => v.length > DESCRIPTION_MAX ? `Usa máximo ${DESCRIPTION_MAX} caracteres.` : '',
 };
 const COVER_KEPT = 'Archivo inválido, se mantiene la portada actual.';
-const COVER_MAX_BYTES = 4 * 1024 * 1024, COVER_MAX_SIDE = 1000;
+const COVER_MAX_MB = Number(token('dominio-portada-max-mb')), COVER_MAX_BYTES = COVER_MAX_MB * 1024 * 1024, COVER_MAX_SIDE = 1000;
 
 // Reduce la imagen a 1000 px como máximo y la devuelve como JPEG en data URL.
 function readCoverImage(file) {
   return new Promise((resolve, reject) => {
     if (!file.type.startsWith('image/')) return reject(new Error('El archivo debe ser una imagen.'));
-    if (file.size > COVER_MAX_BYTES) return reject(new Error('La imagen supera los 4 MB. Usa una más ligera.'));
+    if (file.size > COVER_MAX_BYTES) return reject(new Error(`La imagen supera los ${COVER_MAX_MB} MB. Usa una más ligera.`));
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
       URL.revokeObjectURL(url);

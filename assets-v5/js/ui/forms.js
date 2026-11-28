@@ -1,5 +1,5 @@
 /* Ayudas de formulario. Convención: el error de un campo con id «x» va en el elemento «xError». */
-import { $, esc, isEmail } from '../util.js';
+import { $, esc, isEmail, token } from '../util.js';
 
 export const emailError = value => {
   const email = value.trim();
@@ -37,6 +37,12 @@ function syncMaxWarning(id) {
     note.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Alcanzaste el máximo de ${field.maxLength} caracteres.`;
     note.classList.add('warn', 'show');
   } else if (note.classList.contains('warn')) note.classList.remove('show');
+}
+// Límites de caracteres: salen de tokens.css (valores de dominio). [data-limit] fija el maxlength del campo;
+// [data-limit-value] escribe el número en textos como «0/30 caracteres».
+export function initLimits() {
+  document.querySelectorAll('[data-limit]').forEach(field => { field.maxLength = Number(token(field.dataset.limit)) });
+  document.querySelectorAll('[data-limit-value]').forEach(el => { el.textContent = token(el.dataset.limitValue) });
 }
 export function initMaxLengthWarnings() {
   document.querySelectorAll('input[maxlength], textarea[maxlength]').forEach(field => {

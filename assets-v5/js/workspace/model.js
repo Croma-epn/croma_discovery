@@ -1,11 +1,12 @@
-import { uid } from '../util.js';
+import { uid, token } from '../util.js';
 // Reglas de un proyecto (sin interfaz): pantallas (tamaño, código, componentes, pantalla inicial, ubicación, alineación) y modelo de dominio.
-export const SIZE = { defW: 300, defH: 80, minW: 200, maxW: 800 };
+// Medidas de pantalla: salen de tokens.css (valores de dominio).
+export const SIZE = { defW: parseFloat(token('dominio-pantalla-ancho')), defH: parseFloat(token('dominio-pantalla-alto-min')) };
 
 /* ---------- Componentes (HU14) y bloques (propuesta sin HU) ----------
    Nombres conocidos en la paleta; por debajo, el elemento IFML que representan (Spec IFML 1.0 §7.4, §8.1.4, §8.1.10).
    Dos niveles: la pantalla (ViewContainer) contiene elementos sueltos y bloques; los bloques contienen elementos (parts).
-   - in: dónde puede ir (screen o el tipo de bloque). Un campo solo existe dentro de un Form (§8.3.53, §8.4.4): si se suelta
+   - in: dónde puede ir (screen o el tipo de bloque). Un campo es parte de un ViewComponent (§8.3.53) y un Form debe tener al menos uno (§8.4.4); que el campo solo viva en un Form es decisión de Croma, no de la spec: si se suelta
      en la pantalla, se crea un formulario. Un ViewComponent (contenido, bloques) va en la pantalla (§8.1.4); el contenido
      también va en una lista o ficha, donde es un VisualizationAttribute: muestra un atributo de su entidad (§8.3.58).
    - block: 'form' (contenedor de campos y botones; se crea solo al agregar un campo).

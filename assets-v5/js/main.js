@@ -3,7 +3,7 @@
 import { mountTemplates } from './util.js';
 import { session } from './store.js';
 import { initDialog, showToast } from './ui/feedback.js';
-import { initMaxLengthWarnings, initPasswordToggles } from './ui/forms.js';
+import { initLimits, initMaxLengthWarnings, initPasswordToggles } from './ui/forms.js';
 import { initShell, renderAccount } from './shell.js';
 import { initAuth, showAuth } from './auth/auth.js';
 import { initPortfolio, renderProjects, showPortfolio } from './projects/portfolio.js';
@@ -14,6 +14,7 @@ import { seedDemo } from './demo.js'; // solo para la prueba de usabilidad del S
 seedDemo();
 mountTemplates();
 initPasswordToggles();
+initLimits();
 initMaxLengthWarnings();
 initDialog();
 

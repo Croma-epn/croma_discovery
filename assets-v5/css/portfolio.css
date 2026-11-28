@@ -6,7 +6,7 @@
 .topbar-left, .topbar-right { flex: 1 1 0; } /* mismo ancho a cada lado: las vistas del proyecto quedan centradas */
 .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .topbar-brand { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 0; border: 0; border-radius: var(--croma-radio-control); background: none; color: var(--croma-color-texto); }
-.topbar-brand .app-mark { width: var(--croma-caja-xs); height: var(--croma-caja-xs); border-radius: var(--croma-radio-sm); font-size: var(--croma-letra-subtitulo); transition: transform var(--croma-duracion-normal); }
+.topbar-brand .app-mark { background: none; width: var(--croma-caja-xs); height: var(--croma-caja-xs); border-radius: var(--croma-radio-sm); font-size: var(--croma-letra-subtitulo); transition: transform var(--croma-duracion-normal); }
 .topbar-brand:hover .app-mark { transform: scale(var(--croma-escala-hover)); }
 .topbar-brand strong { font: var(--croma-peso-extra) var(--croma-letra-destacado) var(--croma-fuente-titulo); letter-spacing: var(--croma-interletrado-subtitulo); }
 .crumb-sep { color: var(--croma-color-texto-tenue); }

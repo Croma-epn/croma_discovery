@@ -252,6 +252,17 @@
   --croma-alto-control-grande: 48px;
   --croma-alto-encabezado: 52px;
 
+  /* Valores de dominio (reglas del producto, no de diseño): límites y medidas que fijan las HUs. Solo Sprint 1 y Sprint 2.
+     Sin unidad los conteos; el JS los lee con token('dominio-…'). El HTML no escribe maxlength: usa data-limit y data-limit-value, que initLimits() rellena desde aquí. */
+  --croma-dominio-pantalla-ancho: 300px;       /* HU10, HU14: ancho de toda pantalla nueva */
+  --croma-dominio-pantalla-alto-min: 80px;     /* HU10: alto de una pantalla sin componentes */
+  --croma-dominio-pantalla-nombre-max: 20;     /* caracteres del nombre de negocio de una pantalla */
+  --croma-dominio-proyecto-nombre-max: 30;     /* HU05, HU09: caracteres del nombre del proyecto */
+  --croma-dominio-proyecto-descripcion-max: 150; /* HU05, HU09: caracteres de la descripción */
+  --croma-dominio-usuario-nombre-max: 100;     /* HU01: caracteres del nombre completo */
+  --croma-dominio-busqueda-max: 150;           /* HU06: caracteres del texto de búsqueda de proyectos */
+  --croma-dominio-portada-max-mb: 4;           /* HU05, HU09: peso máximo de la portada */
+
   /* Puntos de quiebre. CSS no acepta var() en @media: los @media de cada archivo repiten estos números;
      el JS los lee de aquí (token('quiebre-tablet')) y el frontend los copia en sus --breakpoint-* */
   --croma-quiebre-escritorio: 1240px;

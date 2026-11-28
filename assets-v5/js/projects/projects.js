@@ -1,8 +1,8 @@
 // Operaciones sobre los proyectos del usuario activo (sin interfaz).
-import { uid } from '../util.js';
+import { uid, token } from '../util.js';
 import { db, session, persist } from '../store.js';
 
-export const NAME_MAX = 30;
+export const NAME_MAX = Number(token('dominio-proyecto-nombre-max'));
 
 export function createProject({ name, description, image }) {
   const now = Date.now();
