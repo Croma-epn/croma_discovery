@@ -57,7 +57,7 @@
 <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
 <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
-<symbol id="i-canvas" viewBox="0 0 24 24"><path d="M22 6H2M22 18H2M6 2v20M18 2v20"/></symbol>
+<symbol id="i-canvas" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></symbol>
 <symbol id="i-align-left" viewBox="0 0 24 24"><path d="M4 3v18"/><rect x="8" y="6" width="12" height="4" rx="1"/><rect x="8" y="14" width="7" height="4" rx="1"/></symbol>
@@ -210,19 +210,14 @@
 
   <main id="workspacePage" class="workspace hidden">
     <div id="workspaceBody" class="workspace-body" data-panel="tools" role="tabpanel" aria-labelledby="tabInterfaces">
-      <nav class="rail" aria-label="Paneles">
-        <button id="railTools" class="rail-btn active" type="button" title="Panel de herramientas" aria-label="Panel de herramientas"><svg class="ic"><use href="#i-tool"/></svg><span>Herramientas</span></button>
-      </nav>
       <aside class="palette"><div class="palette-inner">
+        <h2 class="palette-title">Herramientas</h2>
+        <p class="palette-sub">Clic o arrastrar al lienzo</p>
         <p class="palette-group panel-tools">Pantallas</p>
         <button id="screenPalette" class="palette-item panel-tools" type="button" draggable="true" aria-label="Agregar pantalla"><span class="palette-icon"><svg class="ic"><use href="#i-phone"/></svg></span><span><strong>Pantalla</strong><small class="palette-desc">Una vista de la aplicación</small></span></button>
         <div id="componentPalette" class="palette-list panel-tools"></div>
       </div></aside>
       <section class="canvas-wrap" aria-label="Lienzo del modelo">
-        <button id="collapsePalette" class="mini-collapse collapse-left" type="button" aria-expanded="true" aria-label="Ocultar paneles laterales" title="Ocultar paneles laterales"><svg class="ic"><use href="#i-chev-left"/></svg></button>
-        <button id="expandPalette" class="edge-tab edge-tab-palette" type="button" aria-label="Mostrar panel Herramientas" title="Mostrar panel Herramientas"><svg class="ic"><use href="#i-tool"/></svg><span>Herramientas</span></button>
-        <button id="collapseProperties" class="mini-collapse collapse-right" type="button" aria-expanded="true" aria-label="Ocultar propiedades" title="Ocultar propiedades"><svg class="ic"><use href="#i-chev-right"/></svg></button>
-        <button id="expandProperties" class="edge-tab edge-tab-properties" type="button" aria-label="Mostrar propiedades" title="Mostrar propiedades"><svg class="ic"><use href="#i-sliders"/></svg><span>Propiedades</span></button>
         <div id="canvasViewport" class="canvas-viewport">
           <div id="canvasWorld" class="canvas-world"></div>
           <div id="canvasEmpty" class="canvas-empty"><div class="empty-icon"><svg class="ic"><use href="#i-phone"/></svg></div><h3>Tu modelo empieza aquí</h3><p>Haz clic o arrastra «Pantalla» desde «Herramientas» para colocar la primera pantalla.</p></div>
@@ -230,7 +225,7 @@
         <div class="canvas-status"><svg class="ic"><use href="#i-canvas"/></svg> Lienzo de modelado · <span id="canvasScreenCount">0 elementos</span></div>
       </section>
       <aside class="properties"><div class="properties-inner">
-        <div class="panel-head"><h2 class="panel-title">Propiedades</h2><button id="closePropertiesPanel" class="mini-collapse props-close" type="button" aria-label="Ocultar propiedades" title="Ocultar propiedades"><svg class="ic"><use href="#i-close"/></svg></button></div>
+        <div class="panel-head"><h2 class="panel-title">Propiedades</h2></div>
         <div id="propertiesEmpty" class="properties-empty"><div class="empty-icon"><svg class="ic"><use href="#i-phone"/></svg></div><h3>Sin selección</h3><p>Selecciona una pantalla o un componente en el lienzo para ver sus propiedades.</p></div>
         <div id="propertiesBody" class="properties-form hidden">
         <!-- Solo lectura: las propiedades se muestran como texto, no se editan -->

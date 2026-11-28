@@ -7,7 +7,6 @@ import { showAppPage } from '../shell.js';
 import * as model from './model.js';
 import * as canvas from './canvas.js';
 import * as properties from './properties.js';
-import { initPanels, resetPanels } from './panels.js';
 
 // Pantalla seleccionada: session.screenId. Componente seleccionado: componentId (pertenece a esa pantalla).
 let componentId = null;
@@ -20,7 +19,6 @@ export function openWorkspace(id) {
   session.projectId = id;
   beginEditing(project);
   showAppPage('workspace', { title: project.name });
-  resetPanels();
   componentId = null;
   session.screenId = project.screens[0]?.id ?? null;
   canvas.render();
@@ -82,7 +80,6 @@ const paletteItem = ([kind, { label, icon, hint }]) =>
   `<button class="palette-item" type="button" draggable="true" data-component="${kind}" aria-label="Agregar ${label.toLowerCase()}"><span class="palette-icon"><svg class="ic"><use href="#${icon}"/></svg></span><span><strong>${label}</strong><small class="palette-desc">${hint}</small></span></button>`;
 
 export function initWorkspace() {
-  initPanels();
   canvas.initCanvas({ select, pick, clear: () => select(null), drop: addScreen, dropComponent: addComponent });
 
   $('screenPalette').addEventListener('click', () => addScreen());
