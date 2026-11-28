@@ -1,0 +1,97 @@
+/* Espacio de trabajo de un proyecto. Coordina lienzo, propiedades y paneles:
+   esos módulos no se conocen entre sí, avisan aquí mediante callbacks. */
+import { $, uid } from '../util.js';
+import { session, findProject, currentProject, beginEditing } from '../store.js';
+import { showToast } from '../ui/feedback.js';
+import { showAppPage } from '../shell.js';
+import * as model from './model.js';
+import * as canvas from './canvas.js';
+import * as properties from './properties.js';
+import { initPanels, resetPanels } from './panels.js';
+
+// Pantalla seleccionada: session.screenId. Componente seleccionado: componentId (pertenece a esa pantalla).
+let componentId = null;
+const findScreen = id => currentProject().screens.find(s => s.id === id);
+const pickedComponent = () => (componentId && model.findComponent(findScreen(session.screenId) ?? {}, componentId)) || null;
+
+export function openWorkspace(id) {
+  const project = findProject(id);
+  if (!project) return;
+  session.projectId = id;
+  beginEditing(project);
+  showAppPage('workspace', { title: project.name });
+  resetPanels();
+  componentId = null;
+  session.screenId = project.screens[0]?.id ?? null;
+  canvas.render();
+  canvas.resetView();
+  if (project.screens[0]) canvas.reveal(project.screens[0]);
+  renderSelection();
+}
+
+/* ---------- Selección ---------- */
+function renderSelection() {
+  canvas.highlight(session.screenId, componentId);
+  properties.render(session.screenId && findScreen(session.screenId), pickedComponent());
+}
+function select(id) {
+  componentId = null;
+  session.screenId = id;
+  renderSelection();
+}
+function pick(screenId, id) {
+  session.screenId = screenId;
+  componentId = id;
+  renderSelection();
+}
+
+/* ---------- Pantallas (HU10) ---------- */
+// Sin coordenadas, aparece junto a la pantalla seleccionada (o en la cuadrícula si no hay ninguna).
+function addScreen(x, y) {
+  const project = currentProject();
+  if (!project) return;
+  const n = model.nextScreenNumber(project), ref = session.screenId && findScreen(session.screenId);
+  const spot = x === undefined ? (ref ? model.spotNextTo(project, ref) : model.gridSpot(project)) : { x, y };
+  const screen = { id: uid(), code: model.screenCode(n), technicalName: `Pantalla${n}`, businessName: `Nueva pantalla ${n}`, ...spot };
+  project.screens.push(screen);
+  canvas.add(screen);
+  select(screen.id);
+  canvas.reveal(screen);
+  showToast('Pantalla agregada al lienzo.');
+}
+
+/* ---------- Componentes (HU14) ---------- */
+// blockId: formulario donde se soltó (null = la pantalla). Si el tipo no puede ir ahí, se avisa por qué.
+function addComponent(screenId, kind, blockId = null) {
+  const screen = findScreen(screenId), block = blockId && model.findComponent(screen, blockId).component;
+  const error = model.placementError(kind, block);
+  if (error) return showToast(error, { icon: 'i-info' });
+  const component = model.addComponent(screen, kind, block || null);
+  canvas.updateComponents(screen);
+  pick(screenId, component.id);
+}
+/* Clic en la paleta (alternativa al arrastre): va al formulario seleccionado (o al del componente seleccionado) si puede ir
+   ahí; si no, a la pantalla seleccionada. */
+function addComponentToSelection(kind) {
+  if (!session.screenId) return showToast('Selecciona una pantalla para agregarle el componente, o arrástralo sobre ella.', { icon: 'i-info' });
+  const found = pickedComponent(), block = found && (found.component.parts ? found.component : found.parent);
+  addComponent(session.screenId, kind, block && !model.placementError(kind, block) ? block.id : null);
+}
+
+const paletteItem = ([kind, { label, icon, hint }]) =>
+  `<button class="palette-item" type="button" draggable="true" data-component="${kind}" aria-label="Agregar ${label.toLowerCase()}"><span class="palette-icon"><svg class="ic"><use href="#${icon}"/></svg></span><span><strong>${label}</strong><small class="palette-desc">${hint}</small></span></button>`;
+
+export function initWorkspace() {
+  initPanels();
+  canvas.initCanvas({ select, pick, clear: () => select(null), drop: addScreen, dropComponent: addComponent });
+
+  $('screenPalette').addEventListener('click', () => addScreen());
+  $('screenPalette').addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', 'screen'); e.dataTransfer.effectAllowed = 'copy' });
+
+  // La paleta ofrece los controles y el formulario (un campo suelto también crea el suyo).
+  const palette = $('componentPalette'), kindOf = e => e.target.closest('[data-component]')?.dataset.component;
+  palette.innerHTML = `<p class="palette-group">Controles</p>${Object.entries(model.COMPONENTS).map(paletteItem).join('')}`;
+  palette.addEventListener('click', e => { const kind = kindOf(e); if (kind) addComponentToSelection(kind) });
+  palette.addEventListener('dragstart', e => { e.dataTransfer.setData(`${canvas.COMPONENT_MIME}-${kindOf(e)}`, kindOf(e)); e.dataTransfer.effectAllowed = 'copy' });
+  palette.addEventListener('dragend', e => { if (e.dataTransfer.dropEffect === 'none') showToast(canvas.dropRefusal(), { icon: 'i-info' }) });
+}

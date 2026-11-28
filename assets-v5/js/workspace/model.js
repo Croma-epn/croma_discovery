@@ -1,0 +1,108 @@
+import { uid } from '../util.js';
+// Reglas de un proyecto (sin interfaz): pantallas (tamaño, código, componentes, pantalla inicial, ubicación, alineación) y modelo de dominio.
+export const SIZE = { defW: 300, defH: 80, minW: 200, maxW: 800 };
+
+/* ---------- Componentes (HU14) y bloques (propuesta sin HU) ----------
+   Nombres conocidos en la paleta; por debajo, el elemento IFML que representan (Spec IFML 1.0 §7.4, §8.1.4, §8.1.10).
+   Dos niveles: la pantalla (ViewContainer) contiene elementos sueltos y bloques; los bloques contienen elementos (parts).
+   - in: dónde puede ir (screen o el tipo de bloque). Un campo solo existe dentro de un Form (§8.3.53, §8.4.4): si se suelta
+     en la pantalla, se crea un formulario. Un ViewComponent (contenido, bloques) va en la pantalla (§8.1.4); el contenido
+     también va en una lista o ficha, donde es un VisualizationAttribute: muestra un atributo de su entidad (§8.3.58).
+   - block: 'form' (contenedor de campos y botones; se crea solo al agregar un campo).
+   - hint: qué abarca, visible en la paleta (incluye los nombres con que el usuario lo buscaría: casilla, enlace, imagen…).
+   - family: tipos que son la misma clase IFML; el tipo solo cambia dentro de su familia (§8.3.25, §8.4.3).
+   El botón no es un componente sino el evento de quien lo contiene (§7.2, §8.1.6): ver BUTTON_ROLES. */
+const ANYWHERE = ['screen', 'form'];
+export const COMPONENTS = {
+  textbox: { label: 'Campo de texto', icon: 'i-textbox', hint: 'Para escribir un dato', prefix: 'txt', family: 'field', in: ['form'], place: 'dentro de un formulario', ifml: 'SimpleField (del Form)' },
+  select: { label: 'Campo de selección', icon: 'i-select', hint: 'Desplegable, opciones o casillas', prefix: 'sel', family: 'field', in: ['form'], place: 'dentro de un formulario', ifml: 'SelectionField (del Form)' },
+  button: { label: 'Botón', icon: 'i-button', hint: 'Botón o enlace: dispara una acción', prefix: 'btn', family: 'event', in: ANYWHERE },
+  label: { label: 'Contenido', icon: 'i-label', hint: 'Título, párrafo, etiqueta, imagen o dato', prefix: 'cnt', family: 'content', in: ['screen'], place: 'directo en la pantalla', ifml: 'ViewComponent' },
+  form: { label: 'Formulario', icon: 'i-form', hint: 'Agrupa campos que se envían juntos', prefix: 'frm', family: 'form', in: ['screen'], place: 'directo en la pantalla', block: 'form', ifml: 'Form' },
+};
+// El tipo IFML del botón sale de dónde está: así se sabe si envía datos o solo navega.
+export const BUTTON_ROLES = {
+  screen: { role: 'navega', ifml: 'ViewElementEvent (de la pantalla)' },
+  form: { role: 'envía datos', ifml: 'OnSubmitEvent (del Form)' },
+};
+export const ifmlOf = (c, parent) => (c.kind === 'button' ? BUTTON_ROLES[parent?.kind ?? 'screen'].ifml : COMPONENTS[c.kind].ifml);
+const isField = kind => COMPONENTS[kind].family === 'field';
+// ¿Otro elemento de la lista ya usa ese nombre? (sin distinguir mayúsculas). freeName da el primer base1, base2… libre.
+export const taken = (list, name, self) => list.some(x => x !== self && x.name.toLowerCase() === name.toLowerCase());
+const freeName = (list, base, self) => { let n = 1; while (taken(list, `${base}${n}`, self)) n++; return `${base}${n}` };
+
+// Todos los componentes de la pantalla, incluidos los de sus bloques (el nombre técnico es único en la pantalla).
+export const allComponents = screen => (screen.components ?? []).flatMap(c => [c, ...(c.parts ?? [])]);
+export const nameTaken = (screen, name, self) => taken(allComponents(screen), name, self);
+// El componente `id`, el bloque que lo contiene (null si está suelto) y la lista donde está.
+export function findComponent(screen, id) {
+  for (const c of screen.components ?? []) {
+    if (c.id === id) return { component: c, parent: null, list: screen.components };
+    const part = c.parts?.find(p => p.id === id);
+    if (part) return { component: part, parent: c, list: c.parts };
+  }
+  return null;
+}
+
+// '' si `kind` puede ir en `block` (o en la pantalla si no hay bloque); si no, el motivo para avisar al usuario.
+export function placementError(kind, block) {
+  const { in: where, label, place } = COMPONENTS[kind];
+  return where.includes(block?.kind ?? 'screen') || (!block && isField(kind)) ? '' : `«${label}» va ${place}.`;
+}
+function create(kind, all) {
+  const { label, prefix, block } = COMPONENTS[kind];
+  const name = freeName(all, prefix);
+  // Un bloque nace con número para distinguirlo de su tipo («Formulario 1», no «Formulario · Formulario»).
+  const c = { id: uid(), kind, name, text: block ? `${label} ${name.slice(prefix.length)}` : label };
+  if (block) c.parts = [];
+  all.push(c);
+  return c;
+}
+// Nuevo componente al final de la pantalla o del bloque (validar antes con placementError). Un campo suelto crea su formulario.
+export function addComponent(screen, kind, block = null) {
+  const all = allComponents(screen);
+  let list = block ? block.parts : (screen.components ??= []);
+  if (!block && isField(kind)) { const form = create('form', all); list.push(form); list = form.parts }
+  const component = create(kind, all);
+  list.push(component);
+  return component;
+}
+/* Alto de la pantalla (HU11, P20 del profesor: «el cambio de tamaño en las pantallas no existe»): automático, crece con su
+   contenido. El ancho es fijo (SIZE.defW).
+   Medidas en px (deben coincidir con workspace.css): .node-head (37 + 12 de margen), .comp-row (26), separación entre lo que
+   no comparte bloque (.comp-list: 20) y dentro de un bloque (4), .comp-block (borde 1 + 1 y relleno 3 + 8: 13) y su lista
+   vacía (.comp-parts:empty: 22). */
+const NODE = { head: 49, row: 26, top: 20, gap: 4, foot: 16, block: 14, empty: 22 };
+const partsHeight = n => (n ? n * (NODE.row + NODE.gap) - NODE.gap : NODE.empty);
+const itemHeight = c => (!c.parts ? NODE.row : NODE.block + NODE.row + NODE.gap + partsHeight(c.parts.length));
+const contentHeight = s => (s.components?.length
+  ? NODE.head + s.components.reduce((h, c) => h + itemHeight(c), 0) + (s.components.length - 1) * NODE.top + NODE.foot : 0);
+export const sizeOf = s => ({ w: SIZE.defW, h: Math.max(SIZE.defH, contentHeight(s)) });
+
+export const screenCode = n => `VC-${String(n).padStart(2, '0')}`;
+// Primer número libre entre los códigos «VC-n» existentes.
+export function nextScreenNumber(project) {
+  const used = new Set(project.screens.map(s => +(/^VC-(\d+)$/i.exec(s.code)?.[1] ?? 0)));
+  let n = 1;
+  while (used.has(n)) n++;
+  return n;
+}
+
+/* ---------- Ubicación de una pantalla nueva ---------- */
+const GAP = 40;
+const overlaps = (a, b) => {
+  const sa = sizeOf(a), sb = sizeOf(b);
+  return a.x < b.x + sb.w && a.x + sa.w > b.x && a.y < b.y + sb.h && a.y + sa.h > b.y;
+};
+// A la derecha de la pantalla de referencia; si el lugar está ocupado, baja hasta encontrar espacio.
+export function spotNextTo(project, ref) {
+  const spot = { x: ref.x + sizeOf(ref).w + GAP, y: ref.y };
+  while (project.screens.some(s => overlaps(spot, s))) spot.y += SIZE.defH + GAP;
+  return spot;
+}
+// Sin referencia: siguiente celda de una cuadrícula de 4 columnas.
+export function gridSpot(project) {
+  const n = project.screens.length;
+  return { x: Math.max(GAP, 120 + (n % 4) * 290), y: Math.max(GAP, 90 + Math.floor(n / 4) * 165) };
+}
+
