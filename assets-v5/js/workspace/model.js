@@ -18,7 +18,7 @@ export const COMPONENTS = {
   textbox: { label: 'Campo de texto', icon: 'i-textbox', hint: 'Para escribir un dato', prefix: 'txt', family: 'field', in: ['form'], place: 'dentro de un formulario', ifml: 'SimpleField (del Form)' },
   select: { label: 'Campo de selección', icon: 'i-select', hint: 'Desplegable, opciones o casillas', prefix: 'sel', family: 'field', in: ['form'], place: 'dentro de un formulario', ifml: 'SelectionField (del Form)' },
   button: { label: 'Botón', icon: 'i-button', hint: 'Botón o enlace: dispara una acción', prefix: 'btn', family: 'event', in: ANYWHERE },
-  label: { label: 'Contenido', icon: 'i-label', hint: 'Título, párrafo, etiqueta, imagen o dato', prefix: 'cnt', family: 'content', in: ['screen'], place: 'directo en la pantalla', ifml: 'ViewComponent' },
+  label: { label: 'Contenido', icon: 'i-label', hint: 'Título, párrafo, etiqueta, imagen', prefix: 'cnt', family: 'content', in: ['screen'], place: 'directo en la pantalla', ifml: 'ViewComponent' },
   form: { label: 'Formulario', icon: 'i-form', hint: 'Agrupa campos que se envían juntos', prefix: 'frm', family: 'form', in: ['screen'], place: 'directo en la pantalla', block: 'form', ifml: 'Form' },
 };
 // El tipo IFML del botón sale de dónde está: así se sabe si envía datos o solo navega.

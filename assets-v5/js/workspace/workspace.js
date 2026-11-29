@@ -85,9 +85,9 @@ export function initWorkspace() {
   $('screenPalette').addEventListener('click', () => addScreen());
   $('screenPalette').addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', 'screen'); e.dataTransfer.effectAllowed = 'copy' });
 
-  // La paleta ofrece los controles y el formulario (un campo suelto también crea el suyo).
+  // La paleta ofrece solo controles: el formulario nace al soltar un campo, así nunca queda vacío (IFML §8.4.4).
   const palette = $('componentPalette'), kindOf = e => e.target.closest('[data-component]')?.dataset.component;
-  palette.innerHTML = `<p class="palette-group">Controles</p>${Object.entries(model.COMPONENTS).map(paletteItem).join('')}`;
+  palette.innerHTML = `<p class="palette-group">Controles</p>${Object.entries(model.COMPONENTS).filter(([, c]) => !c.block).map(paletteItem).join('')}`;
   palette.addEventListener('click', e => { const kind = kindOf(e); if (kind) addComponentToSelection(kind) });
   palette.addEventListener('dragstart', e => { e.dataTransfer.setData(`${canvas.COMPONENT_MIME}-${kindOf(e)}`, kindOf(e)); e.dataTransfer.effectAllowed = 'copy' });
   palette.addEventListener('dragend', e => { if (e.dataTransfer.dropEffect === 'none') showToast(canvas.dropRefusal(), { icon: 'i-info' }) });
