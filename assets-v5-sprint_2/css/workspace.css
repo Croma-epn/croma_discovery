@@ -46,7 +46,7 @@
 .canvas-status { position: absolute; right: var(--croma-margen-flotante); bottom: calc(var(--croma-margen-flotante) + var(--croma-margen-xs)); z-index: 3; display: flex; align-items: center; gap: var(--croma-separacion-sm); color: var(--croma-color-texto-secundario); font: var(--croma-estilo-cuerpo-sm); }
 
 /* Pantalla en el lienzo (posición y tamaño los fija canvas.js) */
-.screen-node { position: absolute; min-height: var(--croma-dominio-pantalla-alto-min); padding: var(--croma-relleno-sm) var(--croma-relleno-md); background: var(--croma-color-superficie); border: var(--croma-borde) solid var(--croma-color-lienzo-borde); border-radius: var(--croma-radio-tarjeta); box-shadow: var(--croma-sombra-reposo); cursor: grab; user-select: none; touch-action: none; transition: border-color var(--croma-duracion-rapida), box-shadow var(--croma-duracion-rapida); animation: nodeIn var(--croma-duracion-normal) var(--croma-curva) both; }
+.screen-node { position: absolute; min-height: var(--croma-nodo-alto-min); padding: var(--croma-relleno-sm) var(--croma-relleno-md); background: var(--croma-color-superficie); border: var(--croma-borde) solid var(--croma-color-lienzo-borde); border-radius: var(--croma-radio-tarjeta); box-shadow: var(--croma-sombra-reposo); cursor: grab; user-select: none; touch-action: none; transition: border-color var(--croma-duracion-rapida), box-shadow var(--croma-duracion-rapida); animation: nodeIn var(--croma-duracion-normal) var(--croma-curva) both; }
 .screen-node:hover { border-color: var(--croma-color-principal); box-shadow: var(--croma-sombra-elevada); }
 .screen-node.selected { border: var(--croma-borde-seleccion) solid var(--croma-color-principal); box-shadow: var(--croma-anillo-seleccion), var(--croma-sombra-elevada); }
 

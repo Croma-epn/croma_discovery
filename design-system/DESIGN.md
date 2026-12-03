@@ -25,7 +25,7 @@ Guía para quien programa el front (Next.js, Tailwind v4, shadcn) y para la IA q
 ## Unidades
 - **rem** en todo lo que mide contenido: espacio, letra, radios, tamaños, anchos, altos y puntos de quiebre (1rem = 16px).
   Así la interfaz respeta el tamaño de letra que la persona configura en su navegador, igual que Tailwind v4.
-- **px** solo en bordes (`borde`), foco, sombras, halos, `ajuste-optico` y el lienzo (`lienzo-*`, `dominio-pantalla-ancho`):
+- **px** solo en bordes (`borde`), foco, sombras, halos, `ajuste-optico` y el lienzo (`lienzo-*`, `nodo-ancho`):
   son coordenadas del modelo, que se guardan en px.
 - Si el JS necesita una medida en px, usa `tokenPx(nombre)`: convierte rem con el tamaño de letra raíz.
 
@@ -114,6 +114,8 @@ repo Discovery). Expone solo semánticos con nombres de Tailwind y una clase por
   generarse sin dar error.
 
 ## Componentes
+Receta exacta de cada elemento del prototipo, traducida a clases de Tailwind: `RECETAS.md` (en este paquete).
+
 Variantes con nomenclatura `Propiedad=valor`. Cada combinación debe resolverse.
 
 **Botón**

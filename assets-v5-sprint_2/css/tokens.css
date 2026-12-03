@@ -313,6 +313,8 @@
   --croma-lienzo-vista-y: 80px;
   --croma-lienzo-margen-vista: 72px;         /* si una pantalla queda más cerca del borde, la vista la centra */
   /* Pantalla en el lienzo: medidas verticales. Las usan workspace.css y model.js (NODE) para calcular el alto */
+  --croma-nodo-ancho: 300px;                                                  /* ancho de toda pantalla nueva (px: coordenada del modelo) */
+  --croma-nodo-alto-min: 5rem;                                                /* pantalla sin componentes (80px con letra de 16px; crece con su texto) */
   --croma-nodo-cabecera: var(--croma-tamano-40);                               /* franja del nombre */
   --croma-nodo-cabecera-separacion: var(--croma-espacio-12); /* de la franja al primer componente */
   --croma-nodo-fila: var(--croma-tamano-24);                                   /* fila de un componente */
@@ -441,8 +443,6 @@
 
   /* Valores de dominio (reglas del producto, no de diseño): límites y medidas que fijan las HUs. Solo Sprint 1 y Sprint 2.
      Sin unidad los conteos; el JS los lee con token('dominio-…'). El HTML no escribe maxlength: usa data-limit y data-limit-value, que initLimits() rellena desde aquí. */
-  --croma-dominio-pantalla-ancho: 300px;       /* HU10, HU14: ancho de toda pantalla nueva */
-  --croma-dominio-pantalla-alto-min: 5rem;     /* HU10: alto de una pantalla sin componentes (80px con letra de 16px; crece con su texto) */
   --croma-dominio-proyecto-nombre-max: 30;     /* HU05, HU09: caracteres del nombre del proyecto */
   --croma-dominio-proyecto-descripcion-max: 150; /* HU05, HU09: caracteres de la descripción */
   --croma-dominio-contrasena-min: 6;          /* HU01: caracteres mínimos de la contraseña (valor del prototipo; la HU no fija el número) */

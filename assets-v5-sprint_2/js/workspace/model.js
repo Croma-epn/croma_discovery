@@ -1,7 +1,7 @@
 import { uid, token, tokenPx as px } from '../util.js';
 // Reglas de un proyecto (sin interfaz): pantallas (tamaño, código, componentes, pantalla inicial, ubicación, alineación) y modelo de dominio.
 // Medidas de pantalla: salen de tokens.css (valores de dominio).
-export const SIZE = { defW: px('dominio-pantalla-ancho'), defH: px('dominio-pantalla-alto-min') };
+export const SIZE = { defW: px('nodo-ancho'), defH: px('nodo-alto-min') };
 
 /* ---------- Componentes (HU14) y bloques (propuesta sin HU) ----------
    Nombres conocidos en la paleta; por debajo, el elemento IFML que representan (Spec IFML 1.0 §7.4, §8.1.4, §8.1.10).

@@ -6,7 +6,20 @@ Fuente de verdad: `assets-v5-sprint_2/css/tokens.css`. Cada versión se publica 
 Etiquetas: **Agregado** · **Mejorado** · **Corregido** · **Eliminado**.
 Versión: mayor si se elimina o renombra un token, menor si se agrega, parche si solo cambia un valor.
 
-## 1.0.0 (sin publicar: falta el tag `tokens-v1.0.0`)
+## 2.0.0 (2026-12-03)
+
+### Agregado
+- `RECETAS.md`: cada elemento del prototipo traducido a clases de Tailwind con el puente. Se genera con `npm run recetas`.
+
+### Mejorado
+- `dominio-pantalla-ancho` pasa a `nodo-ancho` y `dominio-pantalla-alto-min` a `nodo-alto-min`, mismos valores. Son medidas de diseño
+  de la pantalla en el lienzo, no reglas de negocio que valide el back; `dominio-*` queda solo para esas reglas.
+
+### Lo que cambia en el front
+Reinstalar con el tag `tokens-v2.0.0` y reemplazar `--croma-dominio-pantalla-ancho` por `--croma-nodo-ancho` y
+`--croma-dominio-pantalla-alto-min` por `--croma-nodo-alto-min`.
+
+## 1.0.0 (2026-12-02)
 
 Primera versión que el front instala como paquete. Hasta ahora el front copiaba los valores a mano en `src/app/globals.css`.
 

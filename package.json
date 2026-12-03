@@ -1,12 +1,13 @@
 {
   "name": "croma-tokens",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Tokens de diseño de Croma (--croma-*) compartidos por el prototipo y el frontend",
   "private": true,
   "files": [
     "assets-v5-sprint_2/css/tokens.css",
     "design-system/tailwind.css",
     "design-system/compat-front.css",
+    "design-system/RECETAS.md",
     "design-system/CHANGELOG.md",
     "design-system/DESIGN.md"
   ],
@@ -16,6 +17,7 @@
     "./compat-front.css": "./design-system/compat-front.css"
   },
   "scripts": {
-    "puente": "node design-system/generar-tailwind.mjs"
+    "puente": "node design-system/generar-tailwind.mjs",
+    "recetas": "node design-system/generar-recetas.mjs"
   }
 }
