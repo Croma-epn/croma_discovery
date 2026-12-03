@@ -1,4 +1,5 @@
 // Página «Mis proyectos»: buscar, ordenar, cambiar de vista y acciones de cada proyecto.
+import { icon } from '../ui/icons.js';
 import { $, esc, initials, plural } from '../util.js';
 import { prefs, userProjects } from '../store.js';
 import { closeMenus, toggleMenu, initSelectMenu } from '../ui/menus.js';
@@ -21,9 +22,9 @@ const meta = p => ({
 });
 
 const menu = p => `<div class="card-menu-wrap">
-  <button class="card-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-${esc(p.id)}" title="Opciones del proyecto" aria-label="Opciones de ${esc(p.name)}"><svg class="ic"><use href="#i-more"/></svg></button>
+  <button class="card-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-${esc(p.id)}" title="Opciones del proyecto" aria-label="Opciones de ${esc(p.name)}">${icon('ellipsis-vertical')}</button>
   <div id="menu-${esc(p.id)}" class="menu card-menu hidden" role="menu" aria-label="Opciones de ${esc(p.name)}">
-    <button class="menu-item" data-action="edit" type="button" role="menuitem"><svg class="ic"><use href="#i-edit"/></svg><span>Editar proyecto</span></button>
+    <button class="menu-item" data-action="edit" type="button" role="menuitem">${icon('pencil')}<span>Editar proyecto</span></button>
   </div></div>`;
 
 const card = (p, i) => { const m = meta(p); return `<article class="project-card" role="button" tabindex="0" data-project="${esc(p.id)}" style="--i:${i}">
@@ -36,21 +37,21 @@ const row = p => { const m = meta(p); return `<article class="project-row" role=
   <div class="row-thumb">${cover(p)}</div>
   <div class="row-main"><h3>${esc(p.name)}</h3><p>${esc(p.description || 'Sin descripción.')}</p></div>
   <div class="row-meta"><span>Actualizado ${m.date}</span><span class="screen-count">${m.screens}</span></div>
-  <div class="row-actions">${menu(p)}<svg class="ic row-arrow"><use href="#i-chev-right"/></svg></div></article>` };
+  <div class="row-actions">${menu(p)}${icon('chevron-right', 'ic row-arrow')}</div></article>` };
 
-const createButton = () => `<button id="createProjectCard" class="create-card" type="button"><span class="create-plus">+</span><strong>Crear proyecto</strong>${viewMode === 'list' ? '<svg class="ic"><use href="#i-chev-right"/></svg>' : ''}</button>`;
+const createButton = () => `<button id="createProjectCard" class="create-card" type="button"><span class="create-plus">${icon('plus')}</span><strong>Crear proyecto</strong>${viewMode === 'list' ? icon('chevron-right') : ''}</button>`;
 
-const empty = (icon, title, text) => `<div class="projects-empty"><svg class="ic"><use href="#${icon}"/></svg><h3>${title}</h3><p>${text}</p></div>`;
+const empty = (name, title, text) => `<div class="projects-empty">${icon(name)}<h3>${title}</h3><p>${text}</p></div>`;
 
 /* ---------- Render ---------- */
 // animate=false: las tarjetas que ya estaban no repiten su animación de entrada.
 export function renderProjects({ animate = true } = {}) {
   const projects = userProjects(sortOrder), q = query();
   const shown = q ? projects.filter(p => `${p.name || ''} ${p.description || ''}`.toLowerCase().includes(q)) : projects;
-  $('projectCount').innerHTML = `<svg class="ic"><use href="#i-folder"/></svg> ${q ? `${shown.length} de ${projects.length}` : plural(projects.length, 'proyecto', 'proyectos')}`;
+  $('projectCount').innerHTML = `${icon('folder')} ${q ? `${shown.length} de ${projects.length}` : plural(projects.length, 'proyecto', 'proyectos')}`;
   const noResults = q
-    ? empty('i-search', 'Sin resultados', `No encontramos proyectos que coincidan con «${esc(searchQuery.trim())}».`)
-    : empty('i-folder', 'Aún no tienes proyectos', 'Crea tu primer proyecto con el botón «Crear proyecto».');
+    ? empty('search', 'Sin resultados', `No encontramos proyectos que coincidan con «${esc(searchQuery.trim())}».`)
+    : empty('folder', 'Aún no tienes proyectos', 'Crea tu primer proyecto con el botón «Crear proyecto».');
   grid().classList.toggle('no-enter', !animate);
   grid().classList.toggle('list-view', viewMode === 'list');
   grid().innerHTML = createButton() + (shown.length ? shown.map(viewMode === 'list' ? row : card).join('') : noResults);

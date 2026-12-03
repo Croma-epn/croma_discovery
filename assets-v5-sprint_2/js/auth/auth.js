@@ -1,11 +1,12 @@
 // Iniciar sesión y crear cuenta (simulado: el prototipo no tiene servidor).
-import { $, uid } from '../util.js';
+import { $, uid, token } from '../util.js';
 import { db, persist, findUser } from '../store.js';
 import { check, emailError, setFieldError, setMessage, validateLive } from '../ui/forms.js';
 import { showToast } from '../ui/feedback.js';
 import { showAuthPage } from '../shell.js';
 
-const passwordError = v => v.length < 6 ? 'Usa al menos 6 caracteres.' : '';
+const PASSWORD_MIN = Number(token('dominio-contrasena-min'));
+const passwordError = v => v.length < PASSWORD_MIN ? `Usa al menos ${PASSWORD_MIN} caracteres.` : '';
 const matchError = (v, password) => !v || v !== password ? 'Las contraseñas deben coincidir.' : '';
 
 // Reglas por id de campo: se usan al escribir y al enviar.

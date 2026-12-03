@@ -1,7 +1,7 @@
-import { uid, token } from '../util.js';
+import { uid, token, tokenPx as px } from '../util.js';
 // Reglas de un proyecto (sin interfaz): pantallas (tamaño, código, componentes, pantalla inicial, ubicación, alineación) y modelo de dominio.
 // Medidas de pantalla: salen de tokens.css (valores de dominio).
-export const SIZE = { defW: parseFloat(token('dominio-pantalla-ancho')), defH: parseFloat(token('dominio-pantalla-alto-min')) };
+export const SIZE = { defW: px('dominio-pantalla-ancho'), defH: px('dominio-pantalla-alto-min') };
 
 /* ---------- Componentes (HU14) y bloques (propuesta sin HU) ----------
    Nombres conocidos en la paleta; por debajo, el elemento IFML que representan (Spec IFML 1.0 §7.4, §8.1.4, §8.1.10).
@@ -15,11 +15,11 @@ export const SIZE = { defW: parseFloat(token('dominio-pantalla-ancho')), defH: p
    El botón no es un componente sino el evento de quien lo contiene (§7.2, §8.1.6): ver BUTTON_ROLES. */
 const ANYWHERE = ['screen', 'form'];
 export const COMPONENTS = {
-  textbox: { label: 'Campo de texto', icon: 'i-textbox', hint: 'Para escribir un dato', prefix: 'txt', family: 'field', in: ['form'], place: 'dentro de un formulario', ifml: 'SimpleField (del Form)' },
-  select: { label: 'Campo de selección', icon: 'i-select', hint: 'Desplegable, opciones o casillas', prefix: 'sel', family: 'field', in: ['form'], place: 'dentro de un formulario', ifml: 'SelectionField (del Form)' },
-  button: { label: 'Botón', icon: 'i-button', hint: 'Botón o enlace: dispara una acción', prefix: 'btn', family: 'event', in: ANYWHERE },
-  label: { label: 'Contenido', icon: 'i-label', hint: 'Título, párrafo, etiqueta, imagen', prefix: 'cnt', family: 'content', in: ['screen'], place: 'directo en la pantalla', ifml: 'ViewComponent' },
-  form: { label: 'Formulario', icon: 'i-form', hint: 'Agrupa campos que se envían juntos', prefix: 'frm', family: 'form', in: ['screen'], place: 'directo en la pantalla', block: 'form', ifml: 'Form' },
+  textbox: { label: 'Campo de texto', icon: 'text-cursor-input', hint: 'Para escribir un dato', prefix: 'txt', family: 'field', in: ['form'], place: 'dentro de un formulario', ifml: 'SimpleField (del Form)' },
+  select: { label: 'Campo de selección', icon: 'square-chevron-down', hint: 'Desplegable, opciones o casillas', prefix: 'sel', family: 'field', in: ['form'], place: 'dentro de un formulario', ifml: 'SelectionField (del Form)' },
+  button: { label: 'Botón', icon: 'rectangle-horizontal', hint: 'Botón o enlace: dispara una acción', prefix: 'btn', family: 'event', in: ANYWHERE },
+  label: { label: 'Contenido', icon: 'type', hint: 'Título, párrafo, etiqueta, imagen', prefix: 'cnt', family: 'content', in: ['screen'], place: 'directo en la pantalla', ifml: 'ViewComponent' },
+  form: { label: 'Formulario', icon: 'clipboard-list', hint: 'Agrupa campos que se envían juntos', prefix: 'frm', family: 'form', in: ['screen'], place: 'directo en la pantalla', block: 'form', ifml: 'Form' },
 };
 // El tipo IFML del botón sale de dónde está: así se sabe si envía datos o solo navega.
 export const BUTTON_ROLES = {
@@ -70,10 +70,12 @@ export function addComponent(screen, kind, block = null) {
 }
 /* Alto de la pantalla (HU11, P20 del profesor: «el cambio de tamaño en las pantallas no existe»): automático, crece con su
    contenido. El ancho es fijo (SIZE.defW).
-   Medidas en px (deben coincidir con workspace.css): .node-head (37 + 12 de margen), .comp-row (26), separación entre lo que
-   no comparte bloque (.comp-list: 20) y dentro de un bloque (4), .comp-block (borde 1 + 1 y relleno 3 + 8: 13) y su lista
-   vacía (.comp-parts:empty: 22). */
-const NODE = { head: 49, row: 26, top: 20, gap: 4, foot: 16, block: 14, empty: 22 };
+   Las medidas salen de los tokens --croma-nodo-* que también usa workspace.css: si cambian, el alto sigue coincidiendo. */
+const NODE = {
+  head: px('nodo-cabecera') + px('nodo-cabecera-separacion'), row: px('nodo-fila'), top: px('nodo-separacion'),
+  gap: px('nodo-separacion-bloque'), foot: px('nodo-pie'), empty: px('nodo-vacio'),
+  block: 2 * px('borde') + px('nodo-bloque-arriba') + px('nodo-bloque-abajo'), // bordes y relleno vertical de un bloque
+};
 const partsHeight = n => (n ? n * (NODE.row + NODE.gap) - NODE.gap : NODE.empty);
 const itemHeight = c => (!c.parts ? NODE.row : NODE.block + NODE.row + NODE.gap + partsHeight(c.parts.length));
 const contentHeight = s => (s.components?.length
@@ -90,7 +92,7 @@ export function nextScreenNumber(project) {
 }
 
 /* ---------- Ubicación de una pantalla nueva ---------- */
-const GAP = 40;
+const GAP = px('lienzo-separacion-pantallas'), COLS = Number(token('lienzo-columnas'));
 const overlaps = (a, b) => {
   const sa = sizeOf(a), sb = sizeOf(b);
   return a.x < b.x + sb.w && a.x + sa.w > b.x && a.y < b.y + sb.h && a.y + sa.h > b.y;
@@ -101,9 +103,9 @@ export function spotNextTo(project, ref) {
   while (project.screens.some(s => overlaps(spot, s))) spot.y += SIZE.defH + GAP;
   return spot;
 }
-// Sin referencia: siguiente celda de una cuadrícula de 4 columnas.
+// Sin referencia: siguiente celda de una cuadrícula de 4 columnas (cada columna, el ancho de una pantalla más la separación).
 export function gridSpot(project) {
   const n = project.screens.length;
-  return { x: Math.max(GAP, 120 + (n % 4) * 290), y: Math.max(GAP, 90 + Math.floor(n / 4) * 165) };
+  return { x: px('lienzo-origen-x') + (n % COLS) * (SIZE.defW + GAP), y: px('lienzo-origen-y') + Math.floor(n / COLS) * px('lienzo-paso-vertical') };
 }
 

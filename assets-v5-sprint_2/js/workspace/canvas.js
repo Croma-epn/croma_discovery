@@ -1,10 +1,11 @@
 // Lienzo: dibuja las pantallas y sus componentes, y gestiona seleccionar y soltar desde la paleta (HU10 y HU14).
-import { $, esc, plural } from '../util.js';
+import { icon } from '../ui/icons.js';
+import { $, esc, plural, tokenPx } from '../util.js';
 import { currentProject } from '../store.js';
 import { SIZE, sizeOf, COMPONENTS, BUTTON_ROLES, findComponent, placementError } from './model.js';
 
-const snap = v => Math.round(v / 10) * 10; // cuadrícula de 10 px
-const START_VIEW = { x: 110, y: 80 };
+const SNAP = tokenPx('lienzo-ajuste'), snap = v => Math.round(v / SNAP) * SNAP;
+const START_VIEW = { x: tokenPx('lienzo-vista-x'), y: tokenPx('lienzo-vista-y') };
 
 let view = { ...START_VIEW };
 let on; // callbacks del coordinador (ver initCanvas)
@@ -21,14 +22,14 @@ const draggedKind = types => types.find(t => t.startsWith(`${COMPONENT_MIME}-`))
 /* Componentes uno debajo del otro, en el orden en que se agregaron. Un formulario es una caja con su fila de título y,
    debajo, los campos y botones que contiene. */
 const kindText = (c, parent) => `${COMPONENTS[c.kind].label}${c.kind === 'button' ? ` · ${BUTTON_ROLES[parent?.kind ?? 'screen'].role}` : ''}`;
-const rowHtml = (c, parent, tag = 'li') => `<${tag} class="comp-row" data-comp="${esc(c.id)}"><svg class="ic"><use href="#${COMPONENTS[c.kind].icon}"/></svg>`
+const rowHtml = (c, parent, tag = 'li') => `<${tag} class="comp-row" data-comp="${esc(c.id)}">${icon(COMPONENTS[c.kind].icon)}`
   + `<span class="comp-text">${esc(c.text)}</span><span class="comp-kind" title="${kindText(c, parent)}">${kindText(c, parent)}</span></${tag}>`;
 const componentHtml = c => (!c.parts ? rowHtml(c) : `<li class="comp-block" data-block="${esc(c.id)}">${rowHtml(c, null, 'div')}`
   + `<ol class="comp-parts" data-empty="Arrastra campos y botones aquí">${c.parts.map(p => rowHtml(p, c)).join('')}</ol></li>`);
 const nodeHtml = s => {
   const { w, h } = sizeOf(s);
   return `<article class="screen-node" data-screen="${esc(s.id)}" style="left:${s.x}px;top:${s.y}px;width:${w}px;height:${h}px">`
-    + `<div class="node-head"><svg class="ic"><use href="#i-phone"/></svg><span class="node-business">${esc(s.businessName)}</span><span class="node-code">${esc(s.code)}</span></div>`
+    + `<div class="node-head">${icon('smartphone')}<span class="node-business">${esc(s.businessName)}</span><span class="node-code">${esc(s.code)}</span></div>`
     + `<ol class="comp-list">${(s.components ?? []).map(componentHtml).join('')}</ol></article>`;
 };
 const nodeEl = id => world().querySelector(`[data-screen="${CSS.escape(id)}"]`);
@@ -63,7 +64,7 @@ const applyView = () => {
 export function resetView() { view = { ...START_VIEW }; applyView() }
 // Centra la pantalla si está fuera de la vista o pegada al borde (HU10).
 export function reveal(s) {
-  const rect = viewport().getBoundingClientRect(), margin = 70, { w, h } = sizeOf(s);
+  const rect = viewport().getBoundingClientRect(), margin = tokenPx('lienzo-margen-vista'), { w, h } = sizeOf(s);
   const left = s.x + view.x, top = s.y + view.y;
   if (left >= margin && top >= margin && left + w <= rect.width - margin && top + h <= rect.height - margin) return;
   view.x = rect.width / 2 - (s.x + w / 2);

@@ -1,0 +1,40 @@
+/* TEMPORAL para el front: nombres que sus componentes usaban antes de croma-tokens, apuntando a los tokens de Croma.
+   Se importa después de tailwind.css y se quita cuando los componentes ya no usen estos nombres (fase 2 de la guía). */
+@theme inline {
+  --color-morado-50: var(--croma-color-morado-50);
+  --color-morado-100: var(--croma-color-morado-100);
+  --color-morado-200: var(--croma-color-morado-200);
+  --color-morado-300: var(--croma-color-morado-300);
+  --color-morado-400: var(--croma-color-morado-400);
+  --color-morado-500: var(--croma-color-morado-500);
+  --color-morado-600: var(--croma-color-morado-600);
+  --color-morado-700: var(--croma-color-morado-700);
+  --color-morado-800: var(--croma-color-morado-800);
+  --color-morado-900: var(--croma-color-morado-900);
+  --color-neutro-50: var(--croma-color-neutro-50);
+  --color-neutro-100: var(--croma-color-neutro-100);
+  --color-neutro-150: var(--croma-color-neutro-150);
+  --color-neutro-200: var(--croma-color-neutro-200);
+  --color-neutro-300: var(--croma-color-neutro-300);
+  --color-neutro-400: var(--croma-color-neutro-400);
+  --color-neutro-500: var(--croma-color-neutro-500);
+  --color-neutro-600: var(--croma-color-neutro-600);
+  --color-neutro-700: var(--croma-color-neutro-700);
+  --color-neutro-800: var(--croma-color-neutro-800);
+  --color-neutro-900: var(--croma-color-neutro-900);
+  --color-peligro-100: var(--croma-color-peligro-100);
+  --color-peligro-200: var(--croma-color-peligro-200);
+  --color-peligro-500: var(--croma-color-peligro-500);
+  --color-peligro-700: var(--croma-color-peligro-700);
+  --color-advertencia-100: var(--croma-color-advertencia-100);
+  --color-advertencia-500: var(--croma-color-advertencia-500);
+  --color-advertencia-700: var(--croma-color-advertencia-700);
+  --color-diagrama-borde: var(--croma-color-blanco-medio);
+  --text-micro: var(--croma-letra-nota);
+  --radius-marca: var(--croma-radio-tarjeta);
+  --font-weight-boton: var(--croma-peso-negrita);
+  --shadow-tarjeta: var(--croma-sombra-elevada);
+  --shadow-aviso: var(--croma-sombra-elevada);
+  --shadow-halo-grande: var(--croma-sombra-halo-amplio);
+  --shadow-halo-pequeno: var(--croma-sombra-halo);
+}

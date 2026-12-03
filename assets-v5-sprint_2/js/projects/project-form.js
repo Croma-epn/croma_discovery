@@ -1,5 +1,6 @@
 /* Campos de proyecto reutilizables (plantilla tpl-project-fields): nombre, descripción y portada.
    Los usan «Crear proyecto» y «Editar proyecto»; cada uno con su prefijo de id. */
+import { icon } from '../ui/icons.js';
 import { $, esc, focusLater, token } from '../util.js';
 import { check, setFieldError, setWarning, validateLive } from '../ui/forms.js';
 import { NAME_MAX } from './projects.js';
@@ -10,9 +11,9 @@ const RULES = {
   Description: v => v.length > DESCRIPTION_MAX ? `Usa máximo ${DESCRIPTION_MAX} caracteres.` : '',
 };
 const COVER_KEPT = 'Archivo inválido, se mantiene la portada actual.';
-const COVER_MAX_MB = Number(token('dominio-portada-max-mb')), COVER_MAX_BYTES = COVER_MAX_MB * 1024 * 1024, COVER_MAX_SIDE = 1000;
+const COVER_MAX_MB = Number(token('dominio-portada-max-mb')), COVER_MAX_BYTES = COVER_MAX_MB * 1024 * 1024, COVER_MAX_SIDE = Number(token('dominio-portada-lado-max')), COVER_QUALITY = Number(token('dominio-portada-calidad'));
 
-// Reduce la imagen a 1000 px como máximo y la devuelve como JPEG en data URL.
+// Reduce la imagen a COVER_MAX_SIDE px como máximo y la devuelve como JPEG en data URL.
 function readCoverImage(file) {
   return new Promise((resolve, reject) => {
     if (!file.type.startsWith('image/')) return reject(new Error('El archivo debe ser una imagen.'));
@@ -25,10 +26,10 @@ function readCoverImage(file) {
       canvas.width = Math.max(1, Math.round(img.width * scale));
       canvas.height = Math.max(1, Math.round(img.height * scale));
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--croma-color-superficie');
+      ctx.fillStyle = token('color-superficie');
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      try { resolve(canvas.toDataURL('image/jpeg', .82)) } catch { reject(new Error('No se pudo procesar la imagen.')) }
+      try { resolve(canvas.toDataURL('image/jpeg', COVER_QUALITY)) } catch { reject(new Error('No se pudo procesar la imagen.')) }
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('No se pudo leer la imagen.')) };
     img.src = url;
@@ -44,7 +45,7 @@ export function createProjectForm(prefix, { withoutCoverNote }) {
   function renderCover() {
     el('Cover').innerHTML = image
       ? `<img src="${esc(image)}" alt="Vista previa de la portada">`
-      : '<svg class="ic"><use href="#i-image"/></svg>';
+      : icon('image');
     el('CoverRemove').classList.toggle('hidden', !image);
   }
   // La portada es opcional: un archivo inválido solo genera una advertencia y nunca bloquea el envío.

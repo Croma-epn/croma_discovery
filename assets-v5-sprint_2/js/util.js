@@ -11,16 +11,17 @@ export const initials = (name = 'Estudiante') =>
 
 export const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-/* Lee un token de diseño de tokens.css (sin el prefijo --croma-): token('quiebre-tablet') → '980px'. */
+/* Lee un token de diseño de tokens.css (sin el prefijo --croma-): token('dominio-proyecto-nombre-max') → '30'. */
 export const token = name => getComputedStyle(document.documentElement).getPropertyValue(`--croma-${name}`).trim();
-export const tokenMs = name => parseFloat(token(name)) * 1000; // duraciones en segundos → ms
+export const tokenMs = name => parseFloat(token(name)) * (token(name).endsWith('ms') ? 1 : 1000); // duración → ms
+export const tokenPx = name => parseFloat(token(name)) * (token(name).endsWith('rem') ? parseFloat(getComputedStyle(document.documentElement).fontSize) : 1); // medida → px
 
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export const isEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 // Espera a que termine la animación de entrada antes de enfocar.
-export const focusLater = id => setTimeout(() => $(id).focus(), 40);
+export const focusLater = id => setTimeout(() => $(id).focus(), tokenMs('retraso-foco'));
 
 /* Inserta cada <template id="tpl-X"> en sus elementos [data-template="X"].
    Con data-prefix, antepone el prefijo a los id y a los for del contenido («Name» → «projectName»). */

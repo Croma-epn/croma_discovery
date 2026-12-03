@@ -1,0 +1,486 @@
+/* Tokens de diseño de Croma: única fuente de valores para el prototipo y el frontend (ver propuesta de tokens unificados).
+   Dos capas, como en Figma: las escalas (primitivos) no se usan directo; los componentes usan solo los tokens por función.
+   Con escala: color, espacio, radio, letra y tamaño. Sin escala (una sola capa): medidas de un solo uso (anchos, altos),
+   duraciones, opacidades, capas, valores de dominio y puntos de quiebre. Prefijo --croma- para no chocar con shadcn.
+   Unidades: rem en lo que mide contenido (respeta el tamaño de letra del navegador; 1rem = 16px). px solo en bordes, foco,
+   sombras, halos, ajustes de 1–2px y en el lienzo y el ancho de pantalla, que son coordenadas del modelo guardadas en px. */
+:root {
+  /* Escalas */
+  --croma-color-morado-50: #f6f3fd;
+  --croma-color-morado-100: #ece7fa;
+  --croma-color-morado-150: #ded3f4;
+  --croma-color-morado-200: #c6b5f2;
+  --croma-color-morado-300: #a894d7;
+  --croma-color-morado-400: #8f77c7;
+  --croma-color-morado-450: #8768c9;
+  --croma-color-morado-500: #6d4fc2;
+  --croma-color-morado-600: #5a3fa8;
+  --croma-color-morado-650: #4b3a7a;
+  --croma-color-morado-675: #372a5e;
+  --croma-color-morado-700: #372562;
+  --croma-color-morado-800: #2a1e4a;
+  --croma-color-morado-900: #201639;
+  --croma-color-neutro-50: #ffffff;
+  --croma-color-neutro-100: #f6f5f7;
+  --croma-color-neutro-150: #e4e2e9;
+  --croma-color-neutro-200: #d9d6e1;
+  --croma-color-neutro-300: #c1bdc9;
+  --croma-color-neutro-400: #9e9aa7;
+  --croma-color-neutro-500: #716c7b; /* 4.6:1 sobre neutro-100 (WCAG 1.4.3) */
+  --croma-color-neutro-600: #5d5769;
+  --croma-color-neutro-700: #474351;
+  --croma-color-neutro-800: #23202b;
+  --croma-color-neutro-900: #171028;
+  --croma-color-lavanda-200: #cbc4dc; /* grises con tinte morado: texto sobre fondos oscuros y contorno del lienzo */
+  --croma-color-lavanda-300: #c2b9d8;
+  --croma-color-lavanda-500: #857c98;
+  --croma-color-peligro-50: #fffafb;
+  --croma-color-peligro-100: #fff0f1;
+  --croma-color-peligro-200: #f1d9dc;
+  --croma-color-peligro-500: #c43d4b;
+  --croma-color-peligro-700: #8f2836;
+  --croma-color-advertencia-100: #fff8e1;
+  --croma-color-advertencia-500: #ecc96b;
+  --croma-color-advertencia-600: #a86a00;
+  --croma-color-advertencia-700: #6b4700;
+  --croma-color-exito-100: #e9f7ee;
+  --croma-color-exito-500: #7cc795;
+  --croma-color-exito-600: #2e8a4f;
+  --croma-color-exito-700: #1d5e35;
+  --croma-color-info-100: #e8f1fc;
+  --croma-color-info-500: #8fb6ea;
+  --croma-color-info-600: #2f6bbd;
+  --croma-color-info-700: #1d4782;
+
+  /* Colores por función */
+  --croma-color-fondo: var(--croma-color-neutro-100);
+  --croma-color-superficie: var(--croma-color-neutro-50);
+  --croma-color-texto: var(--croma-color-neutro-800);
+  --croma-color-texto-fuerte: var(--croma-color-neutro-600);
+  --croma-color-texto-secundario: var(--croma-color-neutro-500);
+  --croma-color-texto-tenue: var(--croma-color-neutro-400); /* solo íconos y separadores, no texto (contraste < 4.5:1) */
+  --croma-color-texto-invertido: var(--croma-color-neutro-50);
+  --croma-color-borde: var(--croma-color-neutro-150);
+  --croma-color-borde-campo: var(--croma-color-neutro-200);
+  --croma-color-borde-principal: var(--croma-color-morado-200);
+  --croma-color-principal: var(--croma-color-morado-500);
+  --croma-color-principal-oscuro: var(--croma-color-morado-600);
+  --croma-color-principal-tenue: var(--croma-color-morado-300);
+  --croma-color-principal-suave: var(--croma-color-morado-100);
+  --croma-color-principal-palido: var(--croma-color-morado-50);
+  --croma-color-campo-foco: var(--croma-color-morado-100);
+  --croma-color-foco: var(--croma-color-morado-500); /* contorno de foco con teclado: ≥ 3:1 (WCAG 1.4.11) */
+  --croma-color-campo-error: var(--croma-color-peligro-50);
+  --croma-color-error: var(--croma-color-peligro-500);
+  --croma-color-error-suave: var(--croma-color-peligro-100);
+  --croma-color-error-borde: var(--croma-color-peligro-200);
+  --croma-color-advertencia-texto: var(--croma-color-advertencia-700);
+  --croma-color-advertencia-fondo: var(--croma-color-advertencia-100);
+  --croma-color-advertencia-borde: var(--croma-color-advertencia-500);
+  --croma-color-advertencia-icono: var(--croma-color-advertencia-600);
+  --croma-color-exito-texto: var(--croma-color-exito-700);
+  --croma-color-exito-fondo: var(--croma-color-exito-100);
+  --croma-color-exito-borde: var(--croma-color-exito-500);
+  --croma-color-exito-icono: var(--croma-color-exito-600);
+  --croma-color-info-texto: var(--croma-color-info-700);
+  --croma-color-info-fondo: var(--croma-color-info-100);
+  --croma-color-info-borde: var(--croma-color-info-500);
+  --croma-color-info-icono: var(--croma-color-info-600);
+  /* Lienzo: contornos con contraste ≥ 3:1 con su fondo (WCAG 1.4.11) */
+  --croma-color-lienzo-borde: var(--croma-color-lavanda-500);
+  --croma-color-bloque-borde: var(--croma-color-morado-400);
+  --croma-color-lienzo-punto: var(--croma-color-neutro-200);
+  --croma-color-bloque-fondo: var(--croma-color-neutro-100);
+  /* Superficies oscuras: panel de inicio de sesión y avisos */
+  --croma-color-oscuro-fondo: var(--croma-color-morado-900);
+  --croma-color-oscuro-acento: var(--croma-color-morado-200);
+  --croma-color-panel-texto: var(--croma-color-lavanda-200);
+  --croma-color-panel-subtitulo: var(--croma-color-lavanda-300);
+  --croma-color-velo: color-mix(in srgb, var(--croma-color-neutro-900) 44%, transparent); /* fondo de los modales */
+  /* Blanco translúcido sobre fondos oscuros o morados (halos, hover, líneas de la demo) */
+  --croma-color-blanco-sutil: color-mix(in srgb, var(--croma-color-neutro-50) 3%, transparent);
+  --croma-color-blanco-suave: color-mix(in srgb, var(--croma-color-neutro-50) 12%, transparent);
+  --croma-color-blanco-medio: color-mix(in srgb, var(--croma-color-neutro-50) 18%, transparent);
+  /* Ilustración del inicio de sesión (diagrama de pantallas) */
+  --croma-color-diagrama-fondo: var(--croma-color-morado-675);
+  --croma-color-diagrama-cabecera: var(--croma-color-morado-650);
+  --croma-color-diagrama-contorno: var(--croma-color-morado-800);
+  /* Portada de proyecto sin imagen */
+  --croma-fondo-portada: linear-gradient(135deg, var(--croma-color-morado-100), var(--croma-color-morado-150));
+  --croma-color-portada-iniciales: var(--croma-color-morado-450);
+
+  /* Radios. Escala (primitivos, no se usan directo): múltiplos de 4 */
+  --croma-radio-4: 0.25rem;
+  --croma-radio-8: 0.5rem;
+  --croma-radio-12: 0.75rem;
+  --croma-radio-16: 1rem;
+  --croma-radio-999: 999px;
+  --croma-radio-xs: var(--croma-radio-4);
+  --croma-radio-sm: var(--croma-radio-8);
+  --croma-radio-control: var(--croma-radio-8);
+  --croma-radio-tarjeta: var(--croma-radio-12);
+  --croma-radio-modal: var(--croma-radio-16);
+  --croma-radio-completo: var(--croma-radio-999);
+
+  /* Fuentes. El frontend cambia el valor por las de next/font: --croma-fuente-titulo: var(--fuente-manrope) */
+  --croma-fuente-texto: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --croma-fuente-titulo: Manrope, Inter, system-ui, sans-serif;
+
+  /* Tamaños de letra. Escala (primitivos, no se usan directo): de 4 en 4, mínimo 12px */
+  --croma-letra-12: 0.75rem;
+  --croma-letra-16: 1rem;
+  --croma-letra-20: 1.25rem;
+  --croma-letra-24: 1.5rem;
+  --croma-letra-32: 2rem;
+  --croma-letra-48: 3rem;
+  --croma-letra-nota: var(--croma-letra-12);
+  --croma-letra-etiqueta: var(--croma-letra-12);
+  --croma-letra-cuerpo: var(--croma-letra-16);
+  --croma-letra-destacado: var(--croma-letra-16);
+  --croma-letra-subtitulo: var(--croma-letra-20);
+  --croma-letra-seccion: var(--croma-letra-24);
+  --croma-letra-titulo: clamp(var(--croma-letra-24), 2.3vw, var(--croma-letra-32));
+  --croma-letra-portada: clamp(var(--croma-letra-32), 3.4vw, var(--croma-letra-48));
+  --croma-letra-iniciales: var(--croma-letra-32); /* iniciales grandes de la portada de proyecto */
+
+  /* Estilos de texto: peso, tamaño, interlineado y fuente juntos (font). Nombres por talla, no por h1/h2 */
+  --croma-estilo-display: var(--croma-peso-extra) var(--croma-letra-portada)/var(--croma-interlineado-titulo) var(--croma-fuente-titulo);
+  --croma-estilo-titulo-3xl: var(--croma-peso-extra) var(--croma-letra-iniciales) var(--croma-fuente-titulo);
+  --croma-estilo-titulo-2xl: var(--croma-peso-extra) var(--croma-letra-titulo)/var(--croma-interlineado-titulo) var(--croma-fuente-titulo);
+  --croma-estilo-titulo-xl: var(--croma-peso-extra) var(--croma-letra-seccion) var(--croma-fuente-titulo);
+  --croma-estilo-titulo-lg: var(--croma-peso-extra) var(--croma-letra-subtitulo) var(--croma-fuente-titulo);
+  --croma-estilo-titulo-md: var(--croma-peso-extra) var(--croma-letra-destacado) var(--croma-fuente-titulo);
+  --croma-estilo-cuerpo-md: var(--croma-letra-cuerpo)/var(--croma-interlineado-normal) var(--croma-fuente-texto);
+  --croma-estilo-etiqueta-sm: var(--croma-peso-negrita) var(--croma-letra-etiqueta)/var(--croma-interlineado-normal) var(--croma-fuente-texto);
+  --croma-estilo-nota-sm: var(--croma-peso-medio) var(--croma-letra-nota) var(--croma-fuente-texto);
+  --croma-estilo-cuerpo-sm: var(--croma-letra-etiqueta)/var(--croma-interlineado-normal) var(--croma-fuente-texto);
+  --croma-estilo-parrafo-sm: var(--croma-letra-nota)/var(--croma-interlineado-amplio) var(--croma-fuente-texto);
+  --croma-estilo-parrafo-md: var(--croma-letra-cuerpo)/var(--croma-interlineado-amplio) var(--croma-fuente-texto);
+  --croma-estilo-compacto-sm: var(--croma-letra-nota)/var(--croma-interlineado-compacto) var(--croma-fuente-texto);
+  --croma-estilo-etiqueta-md: var(--croma-peso-negrita) var(--croma-letra-cuerpo)/var(--croma-interlineado-normal) var(--croma-fuente-texto);
+  --croma-estilo-etiqueta-sm-semi: var(--croma-peso-semi) var(--croma-letra-etiqueta)/var(--croma-interlineado-normal) var(--croma-fuente-texto);
+  --croma-estilo-boton-md: var(--croma-peso-negrita) var(--croma-letra-cuerpo)/var(--croma-interlineado-ajustado) var(--croma-fuente-texto);
+  --croma-estilo-boton-sm: var(--croma-peso-negrita) var(--croma-letra-etiqueta)/var(--croma-interlineado-ajustado) var(--croma-fuente-texto);
+  --croma-estilo-advertencia-sm: var(--croma-peso-semi) var(--croma-letra-etiqueta)/var(--croma-interlineado-compacto) var(--croma-fuente-texto);
+
+  /* Interletrado (valores de Tailwind: tighter, tight, wider, widest) */
+  --croma-interletrado-titulo: -.05em;
+  --croma-interletrado-subtitulo: -.025em;
+  --croma-interletrado-amplio: .05em;
+  --croma-interletrado-mayusculas: .1em;
+
+  /* Interlineado */
+  --croma-interlineado-ajustado: 1;   /* una sola línea centrada: botones e íconos de texto */
+  --croma-interlineado-titulo: 1.1;
+  --croma-interlineado-compacto: 1.4;
+  --croma-interlineado-normal: 1.5;
+  --croma-interlineado-amplio: 1.7;
+
+  /* Pesos: solo los que se cargan (Inter 400–700, Manrope 400–800) */
+  --croma-peso-medio: 500;
+  --croma-peso-semi: 600;
+  --croma-peso-negrita: 700;
+  --croma-peso-extra: 800; /* solo Manrope (títulos) */
+
+  /* Sombras */
+  --croma-sombra-sutil: 0 1px 3px color-mix(in srgb, var(--croma-color-morado-900) 15%, transparent);
+  --croma-sombra-boton: 0 3px 8px color-mix(in srgb, var(--croma-color-morado-700) 13%, transparent);
+  --croma-sombra-reposo: 0 6px 20px color-mix(in srgb, var(--croma-color-neutro-900) 5%, transparent);
+  --croma-sombra-elevada: 0 12px 34px color-mix(in srgb, var(--croma-color-morado-700) 10%, transparent);
+  --croma-sombra-cajon: 0 0 32px color-mix(in srgb, var(--croma-color-morado-900) 14%, transparent);
+  --croma-sombra-modal: 0 25px 80px color-mix(in srgb, var(--croma-color-neutro-900) 19%, transparent);
+  /* Anillos (box-shadow sin desenfoque alrededor de un elemento) */
+  --croma-anillo-foco: 0 0 0 3px var(--croma-color-campo-foco);
+  --croma-anillo-borde: 0 0 0 var(--croma-borde) var(--croma-color-principal); /* completa el borde de selección de filas y bloques */
+  --croma-anillo-seleccion: 0 0 0 4px var(--croma-color-principal-suave);      /* pantalla seleccionada */
+  /* Halos decorativos (anillos concéntricos de los fondos morados) */
+  --croma-halo-sm: 24px;
+  --croma-halo-md: 48px;
+  --croma-halo-lg: 88px;
+  --croma-sombra-halo: 0 0 0 var(--croma-halo-sm) var(--croma-color-blanco-sutil);
+  --croma-sombra-halo-doble: var(--croma-sombra-halo), 0 0 0 var(--croma-halo-md) var(--croma-color-blanco-sutil);
+  --croma-sombra-halo-amplio: 0 0 0 var(--croma-halo-md) var(--croma-color-blanco-sutil), 0 0 0 var(--croma-halo-lg) var(--croma-color-blanco-sutil);
+  --croma-sombra-diagrama: 0 10px 16px color-mix(in srgb, var(--croma-color-neutro-900) 50%, transparent);  /* pantallas de la demo (filter: drop-shadow) */
+  --croma-sombra-cursor: 0 3px 6px color-mix(in srgb, var(--croma-color-neutro-900) 55%, transparent);
+
+  /* Tamaños (ancho y alto). Escala (primitivos, no se usan directo) para íconos, cajas, controles y filas: múltiplos de 4 */
+  --croma-tamano-12: 0.75rem;
+  --croma-tamano-16: 1rem;
+  --croma-tamano-20: 1.25rem;
+  --croma-tamano-24: 1.5rem;
+  --croma-tamano-28: 1.75rem;
+  --croma-tamano-32: 2rem;
+  --croma-tamano-36: 2.25rem;
+  --croma-tamano-40: 2.5rem;
+  --croma-tamano-44: 2.75rem;
+  --croma-tamano-48: 3rem;
+  --croma-tamano-52: 3.25rem;
+  --croma-tamano-56: 3.5rem;
+  /* Íconos (en Lucide, la propiedad size) */
+  --croma-icono-xs: var(--croma-tamano-12);
+  --croma-icono-sm: var(--croma-tamano-16);
+  --croma-icono-md: var(--croma-tamano-16);
+  --croma-icono-lg: var(--croma-tamano-20);
+  --croma-icono-xl: var(--croma-tamano-24);
+  --croma-icono-trazo: 1.5;       /* px, igual en todos los tamaños. En Lucide: strokeWidth={1.5} con absoluteStrokeWidth */
+
+  /* Espaciado. Escala (primitivos, no se usan directo): múltiplos de 8, y de 4 para lo fino; 2px solo para ajustes mínimos */
+  --croma-espacio-2: 0.125rem;
+  --croma-espacio-4: 0.25rem;
+  --croma-espacio-8: 0.5rem;
+  --croma-espacio-12: 0.75rem;
+  --croma-espacio-16: 1rem;
+  --croma-espacio-20: 1.25rem;
+  --croma-espacio-24: 1.5rem;
+  --croma-espacio-32: 2rem;
+  --croma-espacio-40: 2.5rem;
+  --croma-espacio-56: 3.5rem;
+  --croma-espacio-80: 5rem;
+  --croma-espacio-144: 9rem;
+  /* Relleno (padding) */
+  --croma-relleno-2xs: var(--croma-espacio-2);
+  --croma-relleno-xs: var(--croma-espacio-4);
+  --croma-relleno-sm: var(--croma-espacio-8);
+  --croma-relleno-md: var(--croma-espacio-12);
+  --croma-relleno-lg: var(--croma-espacio-16);
+  --croma-relleno-xl: var(--croma-espacio-20);
+  --croma-relleno-2xl: var(--croma-espacio-24);
+  --croma-relleno-3xl: var(--croma-espacio-32);
+  --croma-relleno-4xl: var(--croma-espacio-40);
+  --croma-relleno-6xl: var(--croma-espacio-56);
+  --croma-relleno-8xl: var(--croma-espacio-80);
+  --croma-relleno-10xl: var(--croma-espacio-144); /* tope del margen superior de la tarjeta de acceso */
+  /* Separación entre elementos (gap) */
+  --croma-separacion-2xs: var(--croma-espacio-2);
+  --croma-separacion-xs: var(--croma-espacio-4);
+  --croma-separacion-sm: var(--croma-espacio-8);
+  --croma-separacion-md: var(--croma-espacio-12);
+  --croma-separacion-lg: var(--croma-espacio-16);
+  --croma-separacion-xl: var(--croma-espacio-20);
+  --croma-separacion-2xl: var(--croma-espacio-24);
+  --croma-separacion-3xl: var(--croma-espacio-32);
+  /* Margen (margin) */
+  --croma-margen-2xs: var(--croma-espacio-2);
+  --croma-margen-xs: var(--croma-espacio-4);
+  --croma-margen-sm: var(--croma-espacio-8);
+  --croma-margen-md: var(--croma-espacio-12);
+  --croma-margen-lg: var(--croma-espacio-16);
+  --croma-margen-2xl: var(--croma-espacio-24);
+  --croma-margen-3xl: var(--croma-espacio-32);
+  --croma-margen-4xl: var(--croma-espacio-40);
+  --croma-ajuste-optico: 1px;     /* corrimiento de 1px para alinear un ícono o un texto con su vecino */
+
+  /* Duraciones de transición */
+  --croma-duracion-rapida: .15s;  /* hover, color, borde */
+  --croma-duracion-normal: .2s;   /* aparecer, entrar, desplegar */
+  --croma-duracion-panel: .28s;   /* paneles que se deslizan */
+  --croma-curva: ease;            /* curva de todas las transiciones */
+  --croma-duracion-demo: 7.5s;    /* ciclo de la demo del inicio de sesión */
+  --croma-duracion-hormigas: .55s; /* contorno punteado en movimiento de la demo */
+  --croma-curva-demo: cubic-bezier(.5, .05, .35, .95);
+  --croma-duracion-aviso: 3.4s;   /* tiempo que se ve un aviso */
+  --croma-duracion-aviso-accion: 8s; /* aviso con botón (p. ej. «Deshacer») */
+  --croma-avisos-max: 5;          /* avisos apilados a la vez */
+  --croma-retraso-escalonado: 35ms; /* entrada de tarjetas, una tras otra */
+  --croma-retraso-maximo: 210ms;
+  --croma-retraso-foco: 40ms;     /* espera antes de enfocar un campo que acaba de aparecer */
+  /* Elevación al pasar el mouse */
+  --croma-elevacion-hover: calc(-1 * var(--croma-espacio-4));  /* tarjetas que suben al pasar el mouse */
+  --croma-elevacion-hover-sutil: calc(-1 * var(--croma-ajuste-optico)); /* elementos de lista (paleta) */
+  /* Escalas de interacción */
+  --croma-escala-presion: .985;   /* botón al presionar */
+  --croma-escala-hover: 1.05;     /* logo al pasar el mouse */
+  --croma-escala-entrada: .92;    /* pantalla al aparecer en el lienzo */
+  --croma-escala-clic: .84;       /* cursor de la demo al hacer clic */
+  /* Desplazamientos de entrada y salida */
+  --croma-desplazamiento-entrada: var(--croma-espacio-8);     /* modales y tarjetas */
+  --croma-desplazamiento-aviso: var(--croma-espacio-8);       /* avisos */
+  --croma-desplazamiento-desplegable: calc(-1 * var(--croma-espacio-4)); /* menús y mensajes de error */
+  /* Efectos */
+  --croma-desenfoque-velo: 3px;   /* fondo detrás de un modal */
+  --croma-brillo-hover: 1.07;     /* «Crear proyecto» al pasar el mouse */
+
+  /* Lienzo */
+  --croma-lienzo-cuadricula: 24px; /* separación de la cuadrícula de puntos */
+  --croma-lienzo-punto: 1px;
+  --croma-lienzo-separacion-pantallas: 40px; /* entre una pantalla nueva y la de al lado */
+  --croma-lienzo-origen-x: 120px;            /* primera celda de la cuadrícula de pantallas nuevas */
+  --croma-lienzo-origen-y: 88px;
+  --croma-lienzo-paso-vertical: 168px;       /* alto de cada fila de esa cuadrícula */
+  --croma-lienzo-columnas: 4;                /* pantallas nuevas por fila */
+  --croma-lienzo-ajuste: 8px;                /* cuadrícula a la que se ajusta una pantalla al soltarla */
+  --croma-lienzo-vista-x: 112px;             /* desplazamiento inicial de la vista */
+  --croma-lienzo-vista-y: 80px;
+  --croma-lienzo-margen-vista: 72px;         /* si una pantalla queda más cerca del borde, la vista la centra */
+  /* Pantalla en el lienzo: medidas verticales. Las usan workspace.css y model.js (NODE) para calcular el alto */
+  --croma-nodo-cabecera: var(--croma-tamano-40);                               /* franja del nombre */
+  --croma-nodo-cabecera-separacion: var(--croma-espacio-12); /* de la franja al primer componente */
+  --croma-nodo-fila: var(--croma-tamano-24);                                   /* fila de un componente */
+  --croma-nodo-separacion: var(--croma-espacio-20);          /* entre lo que no comparte bloque */
+  --croma-nodo-separacion-bloque: var(--croma-espacio-4);    /* dentro de un bloque */
+  --croma-nodo-bloque-arriba: var(--croma-espacio-4);        /* relleno superior de un bloque */
+  --croma-nodo-bloque-abajo: var(--croma-espacio-8);         /* relleno inferior de un bloque */
+  --croma-nodo-vacio: var(--croma-tamano-24);                                  /* bloque sin elementos */
+  --croma-nodo-pie: var(--croma-tamano-16);                                    /* aire bajo el último componente (solo model.js) */
+
+  /* Cajas cuadradas: íconos con fondo, logo y avatares */
+  --croma-caja-xs: var(--croma-tamano-28);          /* logo de la barra superior */
+  --croma-caja-sm: var(--croma-tamano-32);          /* avatar, botón dentro de un campo */
+  --croma-caja-md: var(--croma-tamano-40);          /* logo, ícono de la paleta, avatar del menú */
+  --croma-caja-lg: var(--croma-tamano-44);          /* ícono de diálogo y de Propiedades vacío */
+  --croma-caja-xl: var(--croma-tamano-56);          /* ícono del lienzo vacío */
+
+  /* Anchos de contenido */
+  --croma-ancho-pagina: 92.5rem;
+  --croma-ancho-formulario: 24.5rem;        /* tarjeta de acceso */
+  --croma-ancho-formulario-amplio: 42.5rem; /* crear proyecto */
+  --croma-ancho-modal: 32rem;
+  --croma-ancho-modal-amplio: 35rem;      /* editar proyecto */
+  --croma-ancho-menu: 11rem;              /* ancho mínimo de un menú */
+  --croma-ancho-menu-amplio: 15.5rem;       /* menú de la cuenta */
+  --croma-ancho-acceso-lateral: 20.5rem;    /* columna de la demo en el acceso (mínimo) */
+  --croma-ancho-acceso-principal: 27.5rem;  /* columna de la tarjeta de acceso (mínimo) */
+  --croma-ancho-texto-acceso: 31.25rem;
+  --croma-ancho-titulo-acceso: 28.75rem;
+  --croma-ancho-parrafo-acceso: 25rem;
+  --croma-ancho-demo: 31.25rem;
+  --croma-ancho-aviso-min: 14.5rem;
+  --croma-ancho-aviso: 24.5rem;
+  --croma-ancho-selector: 8rem;          /* desplegable «Ordenar por» */
+  --croma-ancho-selector-sm: 7rem;
+  --croma-ancho-nombre-proyecto: 26.25rem;   /* nombre editable en la barra superior */
+  --croma-ancho-busqueda: 16rem;
+  --croma-ancho-busqueda-sm: 13rem;
+  --croma-ancho-texto-crear: 12rem;       /* texto de la tarjeta «Crear proyecto» */
+  --croma-ancho-lienzo-vacio: 21.25rem;
+  --croma-ancho-propiedades-vacio: 13.5rem;
+
+  /* Proporciones fluidas (parte de un clamp(), min() o rejilla) */
+  --croma-relleno-pagina-fluido: 3vw;          /* margen lateral de la página y de la barra superior */
+  --croma-relleno-acceso-fluido: 5vw;          /* columna de la demo en el acceso */
+  --croma-relleno-acceso-superior-fluido: 14vh; /* margen superior de la tarjeta de acceso */
+  --croma-ancho-nombre-barra-max: 46vw;        /* nombre del proyecto en la barra superior */
+  --croma-ancho-lienzo-vacio-max: 80%;
+  --croma-ancho-tipo-componente-max: 60%;      /* «Campo de texto» al lado del nombre en una fila */
+  --croma-alto-propiedades-movil-max: 64%;
+  --croma-ancho-demo-max: 45vh;               /* la demo no supera este ancho, medido con el alto de la ventana */
+  --croma-acceso-fraccion-lateral: .9fr;       /* columnas del acceso: demo y tarjeta */
+  --croma-acceso-fraccion-principal: 1.1fr;
+  --croma-decoracion-circulo-md-x: 12%;        /* posición del círculo mediano del acceso */
+  --croma-decoracion-circulo-md-y: 22%;
+  --croma-descripcion-lineas: 2;               /* líneas visibles de la descripción en una tarjeta */
+
+  /* Altos fijos */
+  --croma-alto-area-texto: 5.5rem;          /* descripción del proyecto */
+  --croma-alto-mensaje: 1.25rem;             /* espacio reservado para el error de un campo */
+  --croma-alto-advertencia-max: 7rem;
+  --croma-alto-portada: 6rem;
+  --croma-alto-portada-amplia: 8rem;
+  --croma-alto-tarjeta-crear: 12rem;
+  --croma-alto-fila-crear: 5rem;          /* «Crear proyecto» en vista de lista */
+  --croma-alto-espacio-trabajo-min: 32.5rem;
+  --croma-alto-propiedades-movil: 29.5rem;
+  --croma-alto-linea-propiedad: 1.5rem;
+  --croma-miniatura: var(--croma-tamano-48);                /* portada en vista de lista */
+  --croma-portada-vista-ancho: 7.5rem;     /* vista previa de la portada al crear */
+  --croma-portada-vista-alto: 4.5rem;
+  --croma-portada-vista-ancho-amplio: 8.25rem; /* al editar */
+  --croma-portada-vista-alto-amplio: 5rem;
+  /* Círculos decorativos de los fondos morados */
+  --croma-decoracion-circulo-sm: 12rem;
+  --croma-decoracion-circulo-md: 15rem;
+  --croma-decoracion-circulo-lg: 33rem;
+  --croma-decoracion-desfase-sm: -5rem;   /* círculo de «Crear proyecto» */
+  --croma-decoracion-desfase-lg-x: -15.5rem; /* círculo grande del acceso */
+  --croma-decoracion-desfase-lg-y: -8rem;
+
+  /* Posición de lo que flota */
+  --croma-margen-menu: var(--croma-espacio-8);   /* entre un botón y su menú */
+  --croma-margen-flotante: var(--croma-espacio-16);  /* controles sobre el borde del lienzo y de los paneles */
+  --croma-margen-aviso: var(--croma-espacio-24);     /* avisos desde la esquina */
+
+  /* Espacio de trabajo */
+  --croma-ancho-barra: 5.25rem;      /* barra de íconos */
+  --croma-ancho-paleta: 15.5rem;    /* Herramientas y Capas */
+  --croma-ancho-propiedades: 18.75rem;
+
+  /* Rejilla de proyectos: columnas por punto de quiebre (ver @media al final) */
+  --croma-rejilla-columnas: 5;
+
+  /* Capas (z-index) de toda la página; el orden dentro de un mismo componente usa números locales pequeños */
+  --croma-capa-encabezado: 10;
+  --croma-capa-panel: 20;         /* paneles flotantes en tablet y celular */
+  --croma-capa-menu: 80;
+  --croma-capa-modal: 100;
+  --croma-capa-aviso: 150;
+
+  /* Bordes y foco */
+  --croma-borde: 1px;
+  --croma-borde-seleccion: 2px;   /* pantalla seleccionada, zona donde se suelta */
+  --croma-borde-extra: calc(var(--croma-borde-seleccion) - var(--croma-borde)); /* lo que crece el borde al seleccionar; el relleno lo descuenta */
+  --croma-foco-ancho: 3px;        /* contorno de foco con teclado (WCAG 2.4.7) */
+  --croma-foco-separacion: 2px;
+  --croma-opacidad-deshabilitado: .45;
+  --croma-opacidad-iniciales: .55;
+  --croma-opacidad-diagrama: .9;   /* botón y contorno punteado de la demo */
+
+  /* Trazos de la ilustración del inicio de sesión */
+  --croma-diagrama-trazo-fino: 1;
+  --croma-diagrama-trazo-medio: 1.5;
+  --croma-diagrama-trazo-grueso: 2;
+  --croma-diagrama-trazo-linea: 2.5;
+  --croma-diagrama-punto: 5;
+  --croma-diagrama-punteado: var(--croma-diagrama-punto) var(--croma-diagrama-punto);
+
+  /* Altos de control (múltiplos de 4: h-7, h-8, h-9, h-12 en Tailwind) */
+  --croma-alto-control-mini: var(--croma-tamano-28); /* botones de ícono pequeños y selector pequeño; no crece en táctil: ya supera los 24px de WCAG 2.5.8 */
+  --croma-alto-control-denso: var(--croma-tamano-32);
+  --croma-alto-control: var(--croma-tamano-36);
+  --croma-alto-control-grande: var(--croma-tamano-48);
+  --croma-alto-encabezado: var(--croma-tamano-52);
+
+  /* Valores de dominio (reglas del producto, no de diseño): límites y medidas que fijan las HUs. Solo Sprint 1 y Sprint 2.
+     Sin unidad los conteos; el JS los lee con token('dominio-…'). El HTML no escribe maxlength: usa data-limit y data-limit-value, que initLimits() rellena desde aquí. */
+  --croma-dominio-pantalla-ancho: 300px;       /* HU10, HU14: ancho de toda pantalla nueva */
+  --croma-dominio-pantalla-alto-min: 5rem;     /* HU10: alto de una pantalla sin componentes (80px con letra de 16px; crece con su texto) */
+  --croma-dominio-proyecto-nombre-max: 30;     /* HU05, HU09: caracteres del nombre del proyecto */
+  --croma-dominio-proyecto-descripcion-max: 150; /* HU05, HU09: caracteres de la descripción */
+  --croma-dominio-contrasena-min: 6;          /* HU01: caracteres mínimos de la contraseña (valor del prototipo; la HU no fija el número) */
+  --croma-dominio-usuario-nombre-max: 100;     /* HU01: caracteres del nombre completo */
+  --croma-dominio-busqueda-max: 150;           /* HU06: caracteres del texto de búsqueda de proyectos */
+  --croma-dominio-portada-max-mb: 4;           /* HU05, HU09: peso máximo de la portada */
+  --croma-dominio-portada-lado-max: 1000;      /* HU05, HU09: lado mayor, en píxeles de imagen, al reducir la portada */
+  --croma-dominio-portada-calidad: .82;        /* HU05, HU09: calidad JPEG de la portada reducida (0 a 1) */
+
+  /* Puntos de quiebre. CSS no acepta var() en @media: los @media de cada archivo repiten estos números;
+     el JS los lee de aquí (token('quiebre-tablet')) y el frontend los copia en sus --breakpoint-* */
+  --croma-quiebre-escritorio: 77.5rem;
+  --croma-quiebre-laptop: 68.75rem;
+  --croma-quiebre-tablet: 61.25rem;
+  --croma-quiebre-celular: 47.5rem;
+  --croma-quiebre-celular-sm: 30rem;
+  --croma-quiebre-celular-xs: 26.875rem;
+}
+/* Pantallas táctiles: objetivo de 44px (WCAG 2.5.5) */
+@media (pointer: coarse) {
+  :root { --croma-alto-control-denso: var(--croma-tamano-44); --croma-alto-control: var(--croma-tamano-44); }
+}
+@media (max-width: 77.5rem) {
+  :root { --croma-rejilla-columnas: 4; }
+}
+@media (max-width: 68.75rem) {
+  :root { --croma-rejilla-columnas: 3; }
+}
+/* Entre 981 y 1100px (61.3125rem y 68.75rem) Propiedades se angosta; desde 980px flota sobre el lienzo con su ancho normal */
+@media (min-width: 61.3125rem) and (max-width: 68.75rem) {
+  :root { --croma-ancho-propiedades: 17rem; }
+}
+@media (max-width: 47.5rem) {
+  :root { --croma-alto-encabezado: var(--croma-tamano-48); --croma-rejilla-columnas: 1; }
+}
+@media (max-width: 30rem) {
+  :root { --croma-ancho-menu: 10rem; }
+}
+@media (max-width: 26.875rem) {
+  :root { --croma-ancho-barra: 3rem; }
+}

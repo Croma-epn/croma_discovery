@@ -1,0 +1,223 @@
+/* Puente entre los tokens de Croma y Tailwind v4. Generado desde tokens.css con «npm run puente»: no editar a mano.
+   Uso en el front (src/app/globals.css): @import "croma-tokens/tokens.css"; y después @import "croma-tokens/tailwind.css";
+   Solo expone semánticos: los primitivos (morado-500, espacio-16…) no generan clases. */
+@theme inline {
+  /* Color: bg-principal, text-texto-secundario, border-borde-campo… */
+  --color-fondo: var(--croma-color-fondo);
+  --color-superficie: var(--croma-color-superficie);
+  --color-texto: var(--croma-color-texto);
+  --color-texto-fuerte: var(--croma-color-texto-fuerte);
+  --color-texto-secundario: var(--croma-color-texto-secundario);
+  --color-texto-tenue: var(--croma-color-texto-tenue);
+  --color-texto-invertido: var(--croma-color-texto-invertido);
+  --color-borde: var(--croma-color-borde);
+  --color-borde-campo: var(--croma-color-borde-campo);
+  --color-borde-principal: var(--croma-color-borde-principal);
+  --color-principal: var(--croma-color-principal);
+  --color-principal-oscuro: var(--croma-color-principal-oscuro);
+  --color-principal-tenue: var(--croma-color-principal-tenue);
+  --color-principal-suave: var(--croma-color-principal-suave);
+  --color-principal-palido: var(--croma-color-principal-palido);
+  --color-campo-foco: var(--croma-color-campo-foco);
+  --color-foco: var(--croma-color-foco);
+  --color-campo-error: var(--croma-color-campo-error);
+  --color-error: var(--croma-color-error);
+  --color-error-suave: var(--croma-color-error-suave);
+  --color-error-borde: var(--croma-color-error-borde);
+  --color-advertencia-texto: var(--croma-color-advertencia-texto);
+  --color-advertencia-fondo: var(--croma-color-advertencia-fondo);
+  --color-advertencia-borde: var(--croma-color-advertencia-borde);
+  --color-advertencia-icono: var(--croma-color-advertencia-icono);
+  --color-exito-texto: var(--croma-color-exito-texto);
+  --color-exito-fondo: var(--croma-color-exito-fondo);
+  --color-exito-borde: var(--croma-color-exito-borde);
+  --color-exito-icono: var(--croma-color-exito-icono);
+  --color-info-texto: var(--croma-color-info-texto);
+  --color-info-fondo: var(--croma-color-info-fondo);
+  --color-info-borde: var(--croma-color-info-borde);
+  --color-info-icono: var(--croma-color-info-icono);
+  --color-lienzo-borde: var(--croma-color-lienzo-borde);
+  --color-bloque-borde: var(--croma-color-bloque-borde);
+  --color-lienzo-punto: var(--croma-color-lienzo-punto);
+  --color-bloque-fondo: var(--croma-color-bloque-fondo);
+  --color-oscuro-fondo: var(--croma-color-oscuro-fondo);
+  --color-oscuro-acento: var(--croma-color-oscuro-acento);
+  --color-panel-texto: var(--croma-color-panel-texto);
+  --color-panel-subtitulo: var(--croma-color-panel-subtitulo);
+  --color-velo: var(--croma-color-velo);
+  --color-blanco-sutil: var(--croma-color-blanco-sutil);
+  --color-blanco-suave: var(--croma-color-blanco-suave);
+  --color-blanco-medio: var(--croma-color-blanco-medio);
+  --color-diagrama-fondo: var(--croma-color-diagrama-fondo);
+  --color-diagrama-cabecera: var(--croma-color-diagrama-cabecera);
+  --color-diagrama-contorno: var(--croma-color-diagrama-contorno);
+  --color-portada-iniciales: var(--croma-color-portada-iniciales);
+  /* Tamaño de letra: text-cuerpo, text-nota… (mejor usar un estilo: clase estilo-*) */
+  --text-nota: var(--croma-letra-nota);
+  --text-etiqueta: var(--croma-letra-etiqueta);
+  --text-cuerpo: var(--croma-letra-cuerpo);
+  --text-destacado: var(--croma-letra-destacado);
+  --text-subtitulo: var(--croma-letra-subtitulo);
+  --text-seccion: var(--croma-letra-seccion);
+  --text-titulo: var(--croma-letra-titulo);
+  --text-portada: var(--croma-letra-portada);
+  --text-iniciales: var(--croma-letra-iniciales);
+  /* Peso: font-negrita… */
+  --font-weight-medio: var(--croma-peso-medio);
+  --font-weight-semi: var(--croma-peso-semi);
+  --font-weight-negrita: var(--croma-peso-negrita);
+  --font-weight-extra: var(--croma-peso-extra);
+  /* Fuente: font-texto, font-titulo */
+  --font-titulo: var(--croma-fuente-titulo);
+  --font-titulo: var(--croma-fuente-titulo);
+  /* Interlineado e interletrado: leading-normal, tracking-mayusculas… */
+  --leading-ajustado: var(--croma-interlineado-ajustado);
+  --leading-titulo: var(--croma-interlineado-titulo);
+  --leading-compacto: var(--croma-interlineado-compacto);
+  --leading-normal: var(--croma-interlineado-normal);
+  --leading-amplio: var(--croma-interlineado-amplio);
+  --tracking-titulo: var(--croma-interletrado-titulo);
+  --tracking-subtitulo: var(--croma-interletrado-subtitulo);
+  --tracking-amplio: var(--croma-interletrado-amplio);
+  --tracking-mayusculas: var(--croma-interletrado-mayusculas);
+  /* Radio: rounded-control, rounded-tarjeta… */
+  --radius-xs: var(--croma-radio-xs);
+  --radius-sm: var(--croma-radio-sm);
+  --radius-control: var(--croma-radio-control);
+  --radius-tarjeta: var(--croma-radio-tarjeta);
+  --radius-modal: var(--croma-radio-modal);
+  --radius-completo: var(--croma-radio-completo);
+  /* Sombra: shadow-elevada, shadow-modal… */
+  --shadow-sutil: var(--croma-sombra-sutil);
+  --shadow-boton: var(--croma-sombra-boton);
+  --shadow-reposo: var(--croma-sombra-reposo);
+  --shadow-elevada: var(--croma-sombra-elevada);
+  --shadow-cajon: var(--croma-sombra-cajon);
+  --shadow-modal: var(--croma-sombra-modal);
+  --shadow-halo: var(--croma-sombra-halo);
+  --shadow-halo-doble: var(--croma-sombra-halo-doble);
+  --shadow-halo-amplio: var(--croma-sombra-halo-amplio);
+  --shadow-diagrama: var(--croma-sombra-diagrama);
+  --shadow-cursor: var(--croma-sombra-cursor);
+  /* Espacio, un nombre por propiedad: p-relleno-md, m-margen-sm, gap-separacion-lg */
+  --spacing-relleno-2xs: var(--croma-relleno-2xs);
+  --spacing-relleno-xs: var(--croma-relleno-xs);
+  --spacing-relleno-sm: var(--croma-relleno-sm);
+  --spacing-relleno-md: var(--croma-relleno-md);
+  --spacing-relleno-lg: var(--croma-relleno-lg);
+  --spacing-relleno-xl: var(--croma-relleno-xl);
+  --spacing-relleno-2xl: var(--croma-relleno-2xl);
+  --spacing-relleno-3xl: var(--croma-relleno-3xl);
+  --spacing-relleno-4xl: var(--croma-relleno-4xl);
+  --spacing-relleno-6xl: var(--croma-relleno-6xl);
+  --spacing-relleno-8xl: var(--croma-relleno-8xl);
+  --spacing-relleno-10xl: var(--croma-relleno-10xl);
+  --spacing-separacion-2xs: var(--croma-separacion-2xs);
+  --spacing-separacion-xs: var(--croma-separacion-xs);
+  --spacing-separacion-sm: var(--croma-separacion-sm);
+  --spacing-separacion-md: var(--croma-separacion-md);
+  --spacing-separacion-lg: var(--croma-separacion-lg);
+  --spacing-separacion-xl: var(--croma-separacion-xl);
+  --spacing-separacion-2xl: var(--croma-separacion-2xl);
+  --spacing-separacion-3xl: var(--croma-separacion-3xl);
+  --spacing-margen-2xs: var(--croma-margen-2xs);
+  --spacing-margen-xs: var(--croma-margen-xs);
+  --spacing-margen-sm: var(--croma-margen-sm);
+  --spacing-margen-md: var(--croma-margen-md);
+  --spacing-margen-lg: var(--croma-margen-lg);
+  --spacing-margen-2xl: var(--croma-margen-2xl);
+  --spacing-margen-3xl: var(--croma-margen-3xl);
+  --spacing-margen-4xl: var(--croma-margen-4xl);
+  --spacing-relleno-pagina-fluido: var(--croma-relleno-pagina-fluido);
+  --spacing-relleno-acceso-fluido: var(--croma-relleno-acceso-fluido);
+  --spacing-relleno-acceso-superior-fluido: var(--croma-relleno-acceso-superior-fluido);
+  --spacing-margen-menu: var(--croma-margen-menu);
+  --spacing-margen-flotante: var(--croma-margen-flotante);
+  --spacing-margen-aviso: var(--croma-margen-aviso);
+  /* Tamaños (w-, h-, size-, min-/max-): size-icono-sm, h-alto-control, max-w-ancho-modal… */
+  --spacing-icono-xs: var(--croma-icono-xs);
+  --spacing-icono-sm: var(--croma-icono-sm);
+  --spacing-icono-md: var(--croma-icono-md);
+  --spacing-icono-lg: var(--croma-icono-lg);
+  --spacing-icono-xl: var(--croma-icono-xl);
+  --spacing-caja-xs: var(--croma-caja-xs);
+  --spacing-caja-sm: var(--croma-caja-sm);
+  --spacing-caja-md: var(--croma-caja-md);
+  --spacing-caja-lg: var(--croma-caja-lg);
+  --spacing-caja-xl: var(--croma-caja-xl);
+  --spacing-ancho-pagina: var(--croma-ancho-pagina);
+  --spacing-ancho-formulario: var(--croma-ancho-formulario);
+  --spacing-ancho-formulario-amplio: var(--croma-ancho-formulario-amplio);
+  --spacing-ancho-modal: var(--croma-ancho-modal);
+  --spacing-ancho-modal-amplio: var(--croma-ancho-modal-amplio);
+  --spacing-ancho-menu: var(--croma-ancho-menu);
+  --spacing-ancho-menu-amplio: var(--croma-ancho-menu-amplio);
+  --spacing-ancho-acceso-lateral: var(--croma-ancho-acceso-lateral);
+  --spacing-ancho-acceso-principal: var(--croma-ancho-acceso-principal);
+  --spacing-ancho-texto-acceso: var(--croma-ancho-texto-acceso);
+  --spacing-ancho-titulo-acceso: var(--croma-ancho-titulo-acceso);
+  --spacing-ancho-parrafo-acceso: var(--croma-ancho-parrafo-acceso);
+  --spacing-ancho-demo: var(--croma-ancho-demo);
+  --spacing-ancho-aviso-min: var(--croma-ancho-aviso-min);
+  --spacing-ancho-aviso: var(--croma-ancho-aviso);
+  --spacing-ancho-selector: var(--croma-ancho-selector);
+  --spacing-ancho-selector-sm: var(--croma-ancho-selector-sm);
+  --spacing-ancho-nombre-proyecto: var(--croma-ancho-nombre-proyecto);
+  --spacing-ancho-busqueda: var(--croma-ancho-busqueda);
+  --spacing-ancho-busqueda-sm: var(--croma-ancho-busqueda-sm);
+  --spacing-ancho-texto-crear: var(--croma-ancho-texto-crear);
+  --spacing-ancho-lienzo-vacio: var(--croma-ancho-lienzo-vacio);
+  --spacing-ancho-propiedades-vacio: var(--croma-ancho-propiedades-vacio);
+  --spacing-ancho-nombre-barra-max: var(--croma-ancho-nombre-barra-max);
+  --spacing-ancho-lienzo-vacio-max: var(--croma-ancho-lienzo-vacio-max);
+  --spacing-ancho-tipo-componente-max: var(--croma-ancho-tipo-componente-max);
+  --spacing-alto-propiedades-movil-max: var(--croma-alto-propiedades-movil-max);
+  --spacing-ancho-demo-max: var(--croma-ancho-demo-max);
+  --spacing-alto-area-texto: var(--croma-alto-area-texto);
+  --spacing-alto-mensaje: var(--croma-alto-mensaje);
+  --spacing-alto-advertencia-max: var(--croma-alto-advertencia-max);
+  --spacing-alto-portada: var(--croma-alto-portada);
+  --spacing-alto-portada-amplia: var(--croma-alto-portada-amplia);
+  --spacing-alto-tarjeta-crear: var(--croma-alto-tarjeta-crear);
+  --spacing-alto-fila-crear: var(--croma-alto-fila-crear);
+  --spacing-alto-espacio-trabajo-min: var(--croma-alto-espacio-trabajo-min);
+  --spacing-alto-propiedades-movil: var(--croma-alto-propiedades-movil);
+  --spacing-alto-linea-propiedad: var(--croma-alto-linea-propiedad);
+  --spacing-miniatura: var(--croma-miniatura);
+  --spacing-ancho-barra: var(--croma-ancho-barra);
+  --spacing-ancho-paleta: var(--croma-ancho-paleta);
+  --spacing-ancho-propiedades: var(--croma-ancho-propiedades);
+  --spacing-alto-control-mini: var(--croma-alto-control-mini);
+  --spacing-alto-control-denso: var(--croma-alto-control-denso);
+  --spacing-alto-control: var(--croma-alto-control);
+  --spacing-alto-control-grande: var(--croma-alto-control-grande);
+  --spacing-alto-encabezado: var(--croma-alto-encabezado);
+}
+/* Puntos de quiebre: Tailwind los necesita como valor fijo (no acepta var()). Repiten --croma-quiebre-*; usar max-*: (max-tablet:…). */
+@theme {
+  --breakpoint-escritorio: 77.5rem;
+  --breakpoint-laptop: 68.75rem;
+  --breakpoint-tablet: 61.25rem;
+  --breakpoint-celular: 47.5rem;
+  --breakpoint-celular-sm: 30rem;
+  --breakpoint-celular-xs: 26.875rem;
+}
+/* Estilos de texto: clase estilo-titulo-xl, estilo-cuerpo-sm… */
+@utility estilo-display { font: var(--croma-estilo-display); }
+@utility estilo-titulo-3xl { font: var(--croma-estilo-titulo-3xl); }
+@utility estilo-titulo-2xl { font: var(--croma-estilo-titulo-2xl); }
+@utility estilo-titulo-xl { font: var(--croma-estilo-titulo-xl); }
+@utility estilo-titulo-lg { font: var(--croma-estilo-titulo-lg); }
+@utility estilo-titulo-md { font: var(--croma-estilo-titulo-md); }
+@utility estilo-cuerpo-md { font: var(--croma-estilo-cuerpo-md); }
+@utility estilo-etiqueta-sm { font: var(--croma-estilo-etiqueta-sm); }
+@utility estilo-nota-sm { font: var(--croma-estilo-nota-sm); }
+@utility estilo-cuerpo-sm { font: var(--croma-estilo-cuerpo-sm); }
+@utility estilo-parrafo-sm { font: var(--croma-estilo-parrafo-sm); }
+@utility estilo-parrafo-md { font: var(--croma-estilo-parrafo-md); }
+@utility estilo-compacto-sm { font: var(--croma-estilo-compacto-sm); }
+@utility estilo-etiqueta-md { font: var(--croma-estilo-etiqueta-md); }
+@utility estilo-etiqueta-sm-semi { font: var(--croma-estilo-etiqueta-sm-semi); }
+@utility estilo-boton-md { font: var(--croma-estilo-boton-md); }
+@utility estilo-boton-sm { font: var(--croma-estilo-boton-sm); }
+@utility estilo-advertencia-sm { font: var(--croma-estilo-advertencia-sm); }

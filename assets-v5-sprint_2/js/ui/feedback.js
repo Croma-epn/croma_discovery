@@ -1,14 +1,15 @@
 // Notificaciones, modales y diálogo de confirmación.
-import { $, esc, focusLater, tokenMs } from '../util.js';
+import { icon } from './icons.js';
+import { $, esc, focusLater, token, tokenMs } from '../util.js';
 
 /* ---------- Notificaciones ---------- */
-// action: { label, onClick } añade un botón (p. ej. «Deshacer»). icon: 'i-info' para avisos que no confirman un éxito.
+// action: { label, onClick } añade un botón (p. ej. «Deshacer»). icon: 'info' para avisos que no confirman un éxito.
 // La notificación no se cierra mientras se apunta o enfoca. Se apilan hasta MAX_TOASTS.
-const MAX_TOASTS = 5;
-export function showToast(message, { action, ms, icon = 'i-check' } = {}) {
+const MAX_TOASTS = Number(token('avisos-max'));
+export function showToast(message, { action, ms, icon: name = 'check' } = {}) {
   const toast = document.createElement('div');
   toast.className = 'toast';
-  toast.innerHTML = `<svg class="ic"><use href="#${icon}"/></svg><span>${esc(message)}</span>`;
+  toast.innerHTML = `${icon(name)}<span>${esc(message)}</span>`;
   let timer;
   const dismiss = () => { clearTimeout(timer); toast.remove() };
   const pause = () => clearTimeout(timer);
