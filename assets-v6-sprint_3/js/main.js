@@ -1,6 +1,7 @@
 /* Punto de entrada: monta las plantillas, inicia cada módulo y define la navegación entre páginas.
    Los módulos no se importan entre sí para navegar: reciben aquí lo que deben hacer (callbacks). */
 import { mountTemplates } from './util.js';
+import { renderIcons } from './ui/icons.js';
 import { session } from './store.js';
 import { initDialog, showToast } from './ui/feedback.js';
 import { initLimits, initMaxLengthWarnings, initPasswordToggles } from './ui/forms.js';
@@ -13,6 +14,7 @@ import { seedDemo } from './demo.js'; // solo para la prueba de usabilidad del S
 
 seedDemo();
 mountTemplates();
+renderIcons(document);
 initPasswordToggles();
 initLimits();
 initMaxLengthWarnings();

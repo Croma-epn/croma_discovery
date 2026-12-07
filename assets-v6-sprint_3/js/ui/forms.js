@@ -1,4 +1,5 @@
 /* Ayudas de formulario. Convención: el error de un campo con id «x» va en el elemento «xError». */
+import { icon } from './icons.js';
 import { $, esc, isEmail, token } from '../util.js';
 
 export const emailError = value => {
@@ -34,7 +35,7 @@ function syncMaxWarning(id) {
   const field = $(id), note = $(id + 'Error');
   if (!field || !note || !(field.maxLength > 0) || field.hasAttribute('data-no-max-warning') || field.classList.contains('invalid')) return;
   if (field.value.length >= field.maxLength) {
-    note.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Alcanzaste el máximo de ${field.maxLength} caracteres.`;
+    note.innerHTML = `${icon('info')}Alcanzaste el máximo de ${field.maxLength} caracteres.`;
     note.classList.add('warn', 'show');
   } else if (note.classList.contains('warn')) note.classList.remove('show');
 }
@@ -74,7 +75,7 @@ export function initPasswordToggles() {
     const render = () => {
       const hidden = input.type === 'password';
       button.setAttribute('aria-label', hidden ? 'Mostrar contraseña' : 'Ocultar contraseña');
-      button.innerHTML = `<svg class="ic"><use href="#${hidden ? 'i-eye' : 'i-eye-off'}"/></svg>`;
+      button.innerHTML = `${icon(hidden ? 'eye' : 'eye-off')}`;
     };
     button.addEventListener('click', () => { input.type = input.type === 'password' ? 'text' : 'password'; render() });
     input.replaceWith(wrap);

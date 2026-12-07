@@ -1,4 +1,5 @@
 // Lienzo: dibuja las pantallas y sus componentes, y gestiona seleccionar y soltar desde la paleta (HU10 y HU14).
+import { icon } from '../ui/icons.js';
 import { $, esc, plural, tokenPx } from '../util.js';
 import { currentProject } from '../store.js';
 import { SIZE, sizeOf, COMPONENTS, BUTTON_ROLES, findComponent, placementError } from './model.js';
@@ -21,14 +22,14 @@ const draggedKind = types => types.find(t => t.startsWith(`${COMPONENT_MIME}-`))
 /* Componentes uno debajo del otro, en el orden en que se agregaron. Un formulario es una caja con su fila de título y,
    debajo, los campos y botones que contiene. */
 const kindText = (c, parent) => `${COMPONENTS[c.kind].label}${c.kind === 'button' ? ` · ${BUTTON_ROLES[parent?.kind ?? 'screen'].role}` : ''}`;
-const rowHtml = (c, parent, tag = 'li') => `<${tag} class="comp-row" data-comp="${esc(c.id)}"><svg class="ic"><use href="#${COMPONENTS[c.kind].icon}"/></svg>`
+const rowHtml = (c, parent, tag = 'li') => `<${tag} class="comp-row" data-comp="${esc(c.id)}">${icon(COMPONENTS[c.kind].icon)}`
   + `<span class="comp-text">${esc(c.text)}</span><span class="comp-kind" title="${kindText(c, parent)}">${kindText(c, parent)}</span></${tag}>`;
 const componentHtml = c => (!c.parts ? rowHtml(c) : `<li class="comp-block" data-block="${esc(c.id)}">${rowHtml(c, null, 'div')}`
   + `<ol class="comp-parts" data-empty="Arrastra campos y botones aquí">${c.parts.map(p => rowHtml(p, c)).join('')}</ol></li>`);
 const nodeHtml = s => {
   const { w, h } = sizeOf(s);
   return `<article class="screen-node" data-screen="${esc(s.id)}" style="left:${s.x}px;top:${s.y}px;width:${w}px;height:${h}px">`
-    + `<div class="node-head"><svg class="ic"><use href="#i-phone"/></svg><span class="node-business">${esc(s.businessName)}</span><span class="node-code">${esc(s.code)}</span></div>`
+    + `<div class="node-head">${icon('smartphone')}<span class="node-business">${esc(s.businessName)}</span><span class="node-code">${esc(s.code)}</span></div>`
     + `<ol class="comp-list">${(s.components ?? []).map(componentHtml).join('')}</ol></article>`;
 };
 const nodeEl = id => world().querySelector(`[data-screen="${CSS.escape(id)}"]`);

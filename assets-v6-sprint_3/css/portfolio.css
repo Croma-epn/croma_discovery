@@ -17,18 +17,20 @@
 .topbar-current .inline-edit { width: min(100%, var(--croma-ancho-nombre-proyecto)); margin: calc(-1 * var(--croma-margen-xs)) calc(-1 * var(--croma-margen-sm)); padding: var(--croma-relleno-xs) var(--croma-relleno-sm); border: var(--croma-borde) solid transparent; border-radius: var(--croma-radio-xs); }
 
 .topbar-current .inline-edit { border-color: var(--croma-color-principal); font: var(--croma-estilo-etiqueta-sm); }
-.topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: var(--croma-separacion-md); }
+.topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: var(--croma-separacion-md); min-width: 0; }
 
-/* Guardado (HU07): el estado va junto al nombre del proyecto (describe al proyecto); el botón «Guardar», a la derecha */
-.save-btn { height: var(--croma-alto-control-mini); padding-block: 0; }
+/* Guardado (HU07), a la derecha junto a la cuenta: primero la hora del último guardado, siempre visible, y después el botón,
+   que muestra en su lugar cómo va el guardado. El botón mide lo que su estado más largo: cada estado (ícono + texto) ocupa
+   la misma celda, centrado, y solo se ve el actual, así no cambia de ancho */
+.save-btn { flex: none; height: var(--croma-alto-control-mini); padding: 0 var(--croma-relleno-sm); }
+.save-btn .save-labels { display: grid; justify-items: center; } /* «.save-btn» gana a «.btn > span», que lo volvía bloque y ponía los textos en fila */
+.save-labels > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: var(--croma-separacion-sm); }
+.save-labels > [aria-hidden] { visibility: hidden; }
 .save-btn .ic { width: var(--croma-icono-sm); height: var(--croma-icono-sm); }
-.save-status { display: flex; align-items: center; gap: var(--croma-separacion-xs); min-width: 0; margin-left: var(--croma-margen-md); color: var(--croma-color-texto-secundario); font-size: var(--croma-letra-nota); white-space: nowrap; }
-.save-status span { overflow: hidden; text-overflow: ellipsis; }
-.save-status .ic { width: var(--croma-icono-xs); height: var(--croma-icono-xs); }
-.save-status[data-state="saving"] .ic { animation: spin var(--croma-duracion-giro) linear infinite; }
-.save-status[data-state="unsaved"] { color: var(--croma-color-advertencia-texto); }
-.save-status[data-state="unsaved"] .ic { color: var(--croma-color-advertencia-icono); }
-.save-status[data-state="error"] { color: var(--croma-color-error); }
+.save-btn[data-state="saving"] :not([aria-hidden]) > .ic { animation: spin var(--croma-duracion-giro) linear infinite; }
+.save-btn[data-state="done"] { border-color: var(--croma-color-exito-borde); background: var(--croma-color-exito-fondo); color: var(--croma-color-exito-texto); }
+.save-btn[data-state="error"] { border-color: var(--croma-color-error-borde); background: var(--croma-color-error-suave); color: var(--croma-color-error); }
+.save-time { min-width: 0; overflow: hidden; color: var(--croma-color-texto-secundario); font: var(--croma-estilo-nota-sm); white-space: nowrap; text-overflow: ellipsis; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Menú de cuenta */
@@ -154,7 +156,11 @@
 @media (max-width: 47.5rem) {
   .app-topbar { gap: var(--croma-separacion-sm); padding: 0 var(--croma-relleno-lg); }
   .topbar-right { flex: none; } /* en celular el espacio va al nombre del proyecto */
-  .save-btn span { display: none; } /* en celular el botón queda solo con el ícono; el estado sigue visible */
+  .save-labels > [aria-hidden], .save-text { display: none; } /* en celular el botón queda con su ícono, que también cambia con el estado */
+
+  
+  
+  
   .page { padding: var(--croma-relleno-2xl) var(--croma-relleno-lg) var(--croma-relleno-4xl); }
   .page-heading { flex-direction: column; align-items: flex-start; }
   .heading-tools { width: 100%; justify-content: flex-start; }

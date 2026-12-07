@@ -5,11 +5,9 @@ button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, input:focus-visible, textarea:focus-visible { outline: var(--croma-foco-ancho) solid var(--croma-color-foco); outline-offset: var(--croma-foco-separacion); }
 .hidden { display: none !important; }
-.sprite { position: absolute; width: 0; height: 0; overflow: hidden; } /* contenedor de los <symbol> de íconos */
-.ic-trazo-puntos { stroke-width: var(--croma-icono-trazo-puntos); } /* íconos hechos de puntos (⋮⋮, ⋮) */
 
 ::placeholder { color: var(--croma-color-texto-secundario); opacity: 1; }
-.sprite symbol * { vector-effect: non-scaling-stroke; } /* el trazo no adelgaza en íconos pequeños */
+.ic * { vector-effect: non-scaling-stroke; } /* el trazo no adelgaza en íconos pequeños (en Lucide: absoluteStrokeWidth) */
 .ic { display: block; flex: none; width: var(--croma-icono-lg); height: var(--croma-icono-lg); fill: none; stroke: currentColor; stroke-width: var(--croma-icono-trazo); stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
 .eyebrow { font: var(--croma-estilo-etiqueta-sm); letter-spacing: var(--croma-interletrado-mayusculas); text-transform: uppercase; color: var(--croma-color-principal); }
 .req { color: var(--croma-color-error); }

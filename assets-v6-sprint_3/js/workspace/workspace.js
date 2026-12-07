@@ -1,9 +1,10 @@
 /* Espacio de trabajo de un proyecto. Coordina lienzo, propiedades y paneles:
    esos módulos no se conocen entre sí, avisan aquí mediante callbacks. */
+import { icon } from '../ui/icons.js';
 import { $, uid } from '../util.js';
 import { session, findProject, currentProject, beginEditing, markChanged } from '../store.js';
 import { showToast } from '../ui/feedback.js';
-import { showAppPage } from '../shell.js';
+import { showAppPage, offerDraft } from '../shell.js';
 import * as model from './model.js';
 import * as canvas from './canvas.js';
 import * as properties from './properties.js';
@@ -13,11 +14,12 @@ let componentId = null;
 const findScreen = id => currentProject().screens.find(s => s.id === id);
 const pickedComponent = () => (componentId && model.findComponent(findScreen(session.screenId) ?? {}, componentId)) || null;
 
-export function openWorkspace(id) {
-  const project = findProject(id);
-  if (!project) return;
+export async function openWorkspace(id) {
+  if (!findProject(id)) return;
   session.projectId = id;
-  beginEditing(project);
+  beginEditing(findProject(id));
+  await offerDraft(findProject(id)); // si quedaron cambios en este navegador, se ofrece recuperarlos
+  const project = findProject(id);
   showAppPage('workspace', { title: project.name, saved: true });
   componentId = null;
   session.screenId = project.screens[0]?.id ?? null;
@@ -64,7 +66,7 @@ function addScreen(x, y) {
 function addComponent(screenId, kind, blockId = null) {
   const screen = findScreen(screenId), block = blockId && model.findComponent(screen, blockId).component;
   const error = model.placementError(kind, block);
-  if (error) return showToast(error, { icon: 'i-info' });
+  if (error) return showToast(error, { icon: 'info' });
   const component = model.addComponent(screen, kind, block || null);
   markChanged();
   canvas.updateComponents(screen);
@@ -73,13 +75,13 @@ function addComponent(screenId, kind, blockId = null) {
 /* Clic en la paleta (alternativa al arrastre): va al formulario seleccionado (o al del componente seleccionado) si puede ir
    ahí; si no, a la pantalla seleccionada. */
 function addComponentToSelection(kind) {
-  if (!session.screenId) return showToast('Selecciona una pantalla para agregarle el componente, o arrástralo sobre ella.', { icon: 'i-info' });
+  if (!session.screenId) return showToast('Selecciona una pantalla para agregarle el componente, o arrástralo sobre ella.', { icon: 'info' });
   const found = pickedComponent(), block = found && (found.component.parts ? found.component : found.parent);
   addComponent(session.screenId, kind, block && !model.placementError(kind, block) ? block.id : null);
 }
 
-const paletteItem = ([kind, { label, icon, hint }]) =>
-  `<button class="palette-item" type="button" draggable="true" data-component="${kind}" aria-label="Agregar ${label.toLowerCase()}"><span class="palette-icon"><svg class="ic"><use href="#${icon}"/></svg></span><span><strong>${label}</strong><small class="palette-desc">${hint}</small></span></button>`;
+const paletteItem = ([kind, { label, icon: name, hint }]) =>
+  `<button class="palette-item" type="button" draggable="true" data-component="${kind}" aria-label="Agregar ${label.toLowerCase()}"><span class="palette-icon">${icon(name)}</span><span><strong>${label}</strong><small class="palette-desc">${hint}</small></span></button>`;
 
 export function initWorkspace() {
   canvas.initCanvas({ select, pick, clear: () => select(null), drop: addScreen, dropComponent: addComponent });
@@ -92,5 +94,5 @@ export function initWorkspace() {
   palette.innerHTML = `<p class="palette-group">Controles</p>${Object.entries(model.COMPONENTS).filter(([, c]) => !c.block).map(paletteItem).join('')}`;
   palette.addEventListener('click', e => { const kind = kindOf(e); if (kind) addComponentToSelection(kind) });
   palette.addEventListener('dragstart', e => { e.dataTransfer.setData(`${canvas.COMPONENT_MIME}-${kindOf(e)}`, kindOf(e)); e.dataTransfer.effectAllowed = 'copy' });
-  palette.addEventListener('dragend', e => { if (e.dataTransfer.dropEffect === 'none') showToast(canvas.dropRefusal(), { icon: 'i-info' }) });
+  palette.addEventListener('dragend', e => { if (e.dataTransfer.dropEffect === 'none') showToast(canvas.dropRefusal(), { icon: 'info' }) });
 }

@@ -1,4 +1,5 @@
 // Propiedades (solo lectura): muestran los datos de la pantalla o del componente seleccionado. No se editan.
+import { icon } from '../ui/icons.js';
 import { $ } from '../util.js';
 import { sizeOf, COMPONENTS, ifmlOf } from './model.js';
 
@@ -13,7 +14,7 @@ export function render(screen, found) {
   $('componentProps').classList.toggle('hidden', !found);
   if (found) {
     const { component, parent } = found;
-    $('componentIcon').setAttribute('href', `#${COMPONENTS[component.kind].icon}`);
+    $('componentIcon').innerHTML = icon(COMPONENTS[component.kind].icon);
     set('componentKind', COMPONENTS[component.kind].label);
     set('componentIfml', ifmlOf(component, parent));
     set('componentText', component.text);
