@@ -1,0 +1,143 @@
+/* Espacio de trabajo: barra de paneles, Herramientas/Capas, lienzo, pantallas y Propiedades.
+   Columnas: [paleta --pal] [lienzo] [propiedades --props]. La barra de íconos ocupa el padding izquierdo. */
+.workspace { height: calc(100vh - var(--croma-alto-encabezado)); min-height: var(--croma-alto-espacio-trabajo-min); display: grid; grid-template-rows: minmax(0, 1fr); animation: fadeIn var(--croma-duracion-normal) var(--croma-curva); }
+.workspace-body {
+  --pal: var(--croma-ancho-paleta);  /* local: se vuelve 0 al plegar */
+  --props: var(--croma-ancho-propiedades);
+  position: relative; overflow: hidden; min-height: 0; display: grid;
+  grid-template-columns: var(--pal) minmax(0, 1fr) var(--props);
+  transition: grid-template-columns var(--croma-duracion-panel) var(--croma-curva), padding-left var(--croma-duracion-panel) var(--croma-curva);
+}
+
+/* Panel Herramientas / Capas */
+.palette { overflow: hidden; min-width: 0; background: var(--croma-color-superficie); border-right: var(--croma-borde) solid var(--croma-color-borde); }
+.palette-inner { width: var(--pal); height: 100%; display: flex; flex-direction: column; padding: var(--croma-relleno-2xl) var(--croma-relleno-lg); }
+[data-panel=tools] .palette-inner { overflow-y: auto; }
+[data-panel]:not([data-panel=tools]) .panel-tools { display: none; }
+.palette-list { display: flex; flex-direction: column; gap: var(--croma-separacion-sm); }
+/* Títulos de sección de los paneles (PANTALLAS, TUTORÍAS, DATOS, PROPIEDADES DE ELEMENTO): una sola tipografía */
+.palette-group, .panel-title { color: var(--croma-color-texto-secundario); font: var(--croma-estilo-etiqueta-sm); letter-spacing: var(--croma-interletrado-mayusculas); text-transform: uppercase; }
+.palette-title { margin: 0; color: var(--croma-color-texto); font: var(--croma-estilo-etiqueta-md); }
+.palette-sub { margin: var(--croma-margen-xs) 0 var(--croma-margen-lg); color: var(--croma-color-texto-secundario); font: var(--croma-estilo-cuerpo-sm); }
+.palette-group { margin: 0 0 var(--croma-margen-sm); }
+.palette-list .palette-group { margin: var(--croma-margen-md) 0 0; } /* + 8 px de separación de la lista = 20 */
+.palette-item { width: 100%; display: flex; align-items: flex-start; gap: var(--croma-separacion-md); padding: var(--croma-relleno-md); border: var(--croma-borde) solid var(--croma-color-borde-campo); border-radius: var(--croma-radio-tarjeta); background: var(--croma-color-fondo); color: var(--croma-color-texto); text-align: left; transition: var(--croma-duracion-rapida); }
+.palette-item:hover { border-color: var(--croma-color-principal-tenue); background: var(--croma-color-principal-palido); transform: translateY(var(--croma-elevacion-hover-sutil)); }
+.palette-item strong { display: block; font: var(--croma-estilo-etiqueta-sm); }
+.palette-desc { display: block; margin-top: var(--croma-margen-2xs); color: var(--croma-color-texto-secundario); font: var(--croma-estilo-compacto-sm); }
+.palette-icon { width: var(--croma-caja-md); height: var(--croma-caja-md); display: grid; place-items: center; border-radius: var(--croma-radio-control); background: var(--croma-color-principal-suave); color: var(--croma-color-principal); }
+
+/* Árbol de capas */
+
+#treeProject { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* Lienzo */
+.canvas-wrap { position: relative; min-width: 0; min-height: 0; background-color: var(--croma-color-fondo); background-image: radial-gradient(var(--croma-color-lienzo-punto) var(--croma-lienzo-punto), transparent var(--croma-lienzo-punto)); background-size: var(--croma-lienzo-cuadricula) var(--croma-lienzo-cuadricula); }
+.canvas-viewport { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: default; }
+
+.canvas-world { position: absolute; inset: 0; transform-origin: 0 0; }
+.canvas-empty { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(var(--croma-ancho-lienzo-vacio), var(--croma-ancho-lienzo-vacio-max)); text-align: center; pointer-events: none; transition: opacity var(--croma-duracion-normal) var(--croma-curva); }
+.canvas-empty.is-off { opacity: 0; }
+.canvas-empty .empty-icon { width: var(--croma-caja-xl); height: var(--croma-caja-xl); margin: 0 auto var(--croma-margen-lg); border-radius: var(--croma-radio-modal); }
+.canvas-empty .empty-icon .ic { width: var(--croma-icono-xl); height: var(--croma-icono-xl); }
+.canvas-empty h3 { margin: 0 0 var(--croma-margen-sm); font: var(--croma-estilo-titulo-lg); }
+.canvas-empty p { margin: 0; color: var(--croma-color-texto-secundario); font: var(--croma-estilo-parrafo-sm); }
+
+.canvas-status { position: absolute; right: var(--croma-margen-flotante); bottom: calc(var(--croma-margen-flotante) + var(--croma-margen-xs)); z-index: 3; display: flex; align-items: center; gap: var(--croma-separacion-sm); color: var(--croma-color-texto-secundario); font: var(--croma-estilo-cuerpo-sm); }
+
+/* Pantalla en el lienzo (posición y tamaño los fija canvas.js) */
+.screen-node { position: absolute; min-height: var(--croma-dominio-pantalla-alto-min); padding: var(--croma-relleno-sm) var(--croma-relleno-md); background: var(--croma-color-superficie); border: var(--croma-borde) solid var(--croma-color-lienzo-borde); border-radius: var(--croma-radio-tarjeta); box-shadow: var(--croma-sombra-reposo); cursor: grab; user-select: none; touch-action: none; transition: border-color var(--croma-duracion-rapida), box-shadow var(--croma-duracion-rapida); animation: nodeIn var(--croma-duracion-normal) var(--croma-curva) both; }
+.screen-node:hover { border-color: var(--croma-color-principal); box-shadow: var(--croma-sombra-elevada); }
+.screen-node.selected { border: var(--croma-borde-seleccion) solid var(--croma-color-principal); box-shadow: var(--croma-anillo-seleccion), var(--croma-sombra-elevada); }
+
+.node-head { height: var(--croma-nodo-cabecera); display: flex; align-items: center; gap: var(--croma-separacion-sm); margin: calc(-1 * var(--croma-margen-sm)) calc(-1 * var(--croma-margen-md)) var(--croma-nodo-cabecera-separacion); padding: 0 var(--croma-relleno-sm) 0 var(--croma-relleno-md); background: var(--croma-color-fondo); border-bottom: var(--croma-borde) solid var(--croma-color-borde); border-radius: calc(var(--croma-radio-tarjeta) - var(--croma-borde)) calc(var(--croma-radio-tarjeta) - var(--croma-borde)) 0 0; }
+.node-head > .ic { width: var(--croma-icono-md); height: var(--croma-icono-md); color: var(--croma-color-principal); }
+
+.node-business { flex: 1; min-width: 0; margin: 0; overflow: hidden; color: var(--croma-color-texto); font: var(--croma-estilo-etiqueta-sm); letter-spacing: 0; white-space: nowrap; text-overflow: ellipsis; }
+.node-code { color: var(--croma-color-texto-secundario); font: var(--croma-estilo-nota-sm); white-space: nowrap; }
+
+/* Nombre editable: al pasar el mouse muestra el mismo contorno que al editar (como NotebookLM) */
+.node-head .node-business { flex: 1; margin: 0 0 0 calc(-1 * var(--croma-margen-sm)); padding: var(--croma-ajuste-optico) var(--croma-relleno-xs); border: var(--croma-borde) solid transparent; border-radius: var(--croma-radio-xs); transition: border-color var(--croma-duracion-rapida); }
+.node-head .inline-edit { flex: 1; margin-left: calc(-1 * var(--croma-margen-sm)); padding: var(--croma-ajuste-optico) var(--croma-relleno-xs); font: var(--croma-estilo-etiqueta-sm); }
+/* Componentes de la pantalla (HU14): filas de alto fijo, una debajo de otra, en el orden en que se agregaron.
+   Las medidas que usa NODE en model.js para calcular el alto de la pantalla salen de los tokens --croma-nodo-* (tokens.css). */
+.comp-list { display: flex; flex-direction: column; gap: var(--croma-nodo-separacion); margin: 0; padding: 0; list-style: none; }
+/* Pantalla contraída (HU11): corte con desvanecido (continuidad: hay más abajo) y botón «Ver n más / Ver menos» en el pie */
+
+.comp-list:empty::before { content: 'Arrastra componentes aquí'; color: var(--croma-color-texto-secundario); font: var(--croma-estilo-cuerpo-sm); }
+/* Bloque (formulario, lista o ficha): caja con su título y su contenido sangrado (región común). El título es solo texto,
+   sin contorno, para no parecer un botón; tampoco copia la franja de la pantalla (contenedor ≠ componente en IFML).
+   Sus medidas verticales salen de los tokens --croma-nodo-* (las usa NODE en model.js). */
+.comp-block { display: flex; flex-direction: column; gap: var(--croma-nodo-separacion-bloque); padding: var(--croma-nodo-bloque-arriba) var(--croma-relleno-sm) var(--croma-nodo-bloque-abajo) var(--croma-relleno-xs); border: var(--croma-borde) solid var(--croma-color-bloque-borde); border-radius: var(--croma-radio-sm); background: var(--croma-color-bloque-fondo); }
+.comp-block > .comp-row, .comp-block > .comp-row:hover, .comp-block > .comp-row.selected { border-color: transparent; background: transparent; box-shadow: none; }
+.comp-block:hover { border-color: var(--croma-color-principal); }
+.comp-block:has(> .comp-row.selected) { border-color: var(--croma-color-principal); box-shadow: var(--croma-anillo-borde); } /* bloque seleccionado */
+.comp-block > .comp-row .comp-text { font-weight: var(--croma-peso-negrita); }
+.comp-parts { display: flex; flex-direction: column; gap: var(--croma-nodo-separacion-bloque); margin: 0; padding: 0 0 0 var(--croma-relleno-lg); list-style: none; }
+.comp-parts:empty { height: var(--croma-nodo-vacio); }
+.comp-parts:empty::before { content: attr(data-empty); display: block; overflow: hidden; color: var(--croma-color-texto-secundario); font: var(--croma-estilo-cuerpo-sm); line-height: var(--croma-nodo-vacio); white-space: nowrap; text-overflow: ellipsis; }
+/* Mover un componente (HU16): la fila queda tenue y una línea indica dónde caerá */
+
+.comp-block.drop-target { border: var(--croma-borde-seleccion) dashed var(--croma-color-principal); padding: calc(var(--croma-nodo-bloque-arriba) - var(--croma-borde-extra)) calc(var(--croma-relleno-sm) - var(--croma-borde-extra)) calc(var(--croma-nodo-bloque-abajo) - var(--croma-borde-extra)) calc(var(--croma-relleno-xs) - var(--croma-borde-extra)); background: var(--croma-color-principal-palido); } /* el relleno baja lo que sube el borde: no salta */
+.comp-row { position: relative; height: var(--croma-nodo-fila); display: flex; align-items: center; gap: var(--croma-separacion-sm); padding: 0 var(--croma-relleno-3xl) 0 var(--croma-relleno-sm); border: var(--croma-borde) solid var(--croma-color-lienzo-borde); border-radius: var(--croma-radio-xs); background: var(--croma-color-superficie); font: var(--croma-estilo-cuerpo-sm); transition: border-color var(--croma-duracion-rapida); }
+.comp-row:hover { border-color: var(--croma-color-principal); }
+.comp-row.selected { border-color: var(--croma-color-principal); background: var(--croma-color-superficie); box-shadow: var(--croma-anillo-borde); } /* sin relleno: el tipo y la papelera conservan su contraste */
+.comp-row > .ic { width: var(--croma-icono-sm); height: var(--croma-icono-sm); color: var(--croma-color-principal); }
+.comp-text { flex: 1; min-width: 0; overflow: hidden; color: var(--croma-color-texto); font-weight: var(--croma-peso-semi); text-overflow: ellipsis; white-space: nowrap; }
+.comp-kind { flex: 0 1 auto; min-width: 0; max-width: var(--croma-ancho-tipo-componente-max); overflow: hidden; color: var(--croma-color-texto-secundario); font: var(--croma-estilo-cuerpo-sm); text-overflow: ellipsis; white-space: nowrap; }
+
+.screen-node.drop-target { border: var(--croma-borde-seleccion) dashed var(--croma-color-principal); background: var(--croma-color-principal-palido); } /* al arrastrar un componente encima */
+
+@keyframes nodeIn { from { opacity: 0; transform: scale(var(--croma-escala-entrada)); } to { opacity: 1; transform: scale(1); } }
+
+/* Panel Propiedades */
+.properties { overflow: hidden; min-width: 0; padding: 0; background: var(--croma-color-superficie); border-left: var(--croma-borde) solid var(--croma-color-borde); transition: border-color var(--croma-duracion-normal); }
+.properties-inner { width: var(--croma-ancho-propiedades); height: 100%; min-height: 0; display: flex; flex-direction: column; padding: var(--croma-relleno-2xl) var(--croma-relleno-lg); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; }
+.panel-title { margin: 0; }
+.properties-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--croma-relleno-xl) var(--croma-relleno-sm); color: var(--croma-color-texto-secundario); text-align: center; }
+.properties-empty .empty-icon { width: var(--croma-caja-lg); height: var(--croma-caja-lg); margin: 0 0 var(--croma-margen-sm); border-radius: var(--croma-radio-tarjeta); }
+.properties-empty .empty-icon .ic { width: var(--croma-icono-xl); height: var(--croma-icono-xl); }
+.properties-empty h3 { margin: 0 0 var(--croma-margen-xs); color: var(--croma-color-texto); font: var(--croma-estilo-titulo-md); }
+.properties-empty p { max-width: var(--croma-ancho-propiedades-vacio); margin: 0; font: var(--croma-estilo-parrafo-sm); }
+/* Agrupación por proximidad: cuanto más relacionados, más cerca. Dentro de una sección, separacion-sm;
+   entre secciones, separacion-md; del título a su contenido, margen-2xs + separacion-sm. */
+/* Ocupa todo el ancho del panel (anula su relleno con un margen negativo) y lo repone por dentro: así el contorno de foco
+   de los campos no se corta al desplazar, y las líneas de los bloques llegan de lado a lado. */
+.properties-form { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--croma-separacion-md); margin:var(--croma-margen-sm) calc(-1 * var(--croma-margen-lg)) 0; padding: var(--croma-relleno-xs) var(--croma-relleno-lg); } /* 4 px arriba: el contorno de foco del primer control no se corta */
+.prop-stack { display: flex; flex-direction: column; gap: var(--croma-separacion-sm); }
+
+/* Bloques del panel (como Figma): título visible, siempre abiertos, separados por una línea */
+.prop-section { display: flex; flex-direction: column; gap: var(--croma-separacion-sm); margin-inline: calc(-1 * var(--croma-margen-lg)); padding: var(--croma-relleno-sm) var(--croma-relleno-lg) 0; }
+.prop-section-title { margin: 0 0 var(--croma-margen-2xs); color: var(--croma-color-texto); font: var(--croma-estilo-etiqueta-md); }
+
+/* Tablet (≤980 px): Propiedades flota sobre el lienzo y se abre con su lengüeta */
+@media (max-width: 61.25rem) {
+  .workspace-body { --props: 0px; }
+  
+  .properties { position: absolute; top: 0; right: 0; bottom: 0; z-index: var(--croma-capa-panel); width: min(var(--croma-ancho-propiedades), calc(100% - var(--croma-margen-4xl))); box-shadow: var(--croma-sombra-cajon); transition: transform var(--croma-duracion-panel) var(--croma-curva), visibility 0s linear 0s; }
+  
+  .properties-inner { width: 100%; }
+  .panel-head { gap: var(--croma-separacion-sm); }
+  
+}
+
+/* Celular (≤760 px): los paneles izquierdos también flotan; Propiedades sube desde abajo */
+@media (max-width: 47.5rem) {
+  .workspace-body { --palw: min(var(--croma-ancho-paleta), calc(100vw - var(--croma-ancho-barra) - var(--croma-margen-4xl))); grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  
+  .palette { position: absolute; top: 0; bottom: 0; left: var(--croma-ancho-barra); z-index: calc(var(--croma-capa-panel) + 1); width: var(--palw); box-shadow: var(--croma-sombra-cajon); transition: transform var(--croma-duracion-panel) var(--croma-curva), visibility 0s linear 0s; }
+  
+  [data-panel] .palette-inner { width: 100%; padding: var(--croma-relleno-lg) var(--croma-relleno-lg); }
+  .palette-item { justify-content: flex-start; gap: var(--croma-separacion-sm); padding: var(--croma-relleno-sm); }
+  
+  .properties { top: auto; left: 0; right: 0; bottom: 0; z-index: calc(var(--croma-capa-panel) + 4); width: auto; height: min(var(--croma-alto-propiedades-movil-max), var(--croma-alto-propiedades-movil)); border-left: 0; border-top: var(--croma-borde) solid var(--croma-color-borde); border-radius: var(--croma-radio-modal) var(--croma-radio-modal) 0 0; box-shadow: var(--croma-sombra-cajon); }
+  
+  .properties-inner { padding: var(--croma-relleno-lg) var(--croma-relleno-lg); overflow: auto; }
+}
+
+/* Propiedades en solo lectura: etiqueta y valor como texto (no se editan) */
+.prop-line { display: flex; align-items: center; gap: var(--croma-separacion-sm); min-height: var(--croma-alto-linea-propiedad); font: var(--croma-estilo-cuerpo-sm); }
+.prop-line .ic { flex: none; width: var(--croma-icono-xs); height: var(--croma-icono-xs); color: var(--croma-color-texto-tenue); }
+.prop-key { flex: none; color: var(--croma-color-texto-secundario); font-weight: var(--croma-peso-medio); }
+.prop-line b { min-width: 0; color: var(--croma-color-texto); font-weight: var(--croma-peso-semi); overflow-wrap: anywhere; }
