@@ -159,7 +159,7 @@
       <aside class="palette"><div class="palette-inner">
         <h2 class="palette-title">Herramientas</h2>
         <p class="palette-sub">Clic o arrastrar al lienzo</p>
-        <p class="palette-group panel-tools">Pantallas</p>
+        <p class="palette-group panel-tools">Contenedores</p>
         <button id="screenPalette" class="palette-item panel-tools" type="button" draggable="true" aria-label="Agregar pantalla"><span class="palette-icon"><i class="ic" data-lucide="smartphone"></i></span><span><strong>Pantalla</strong><small class="palette-desc">Una vista de la aplicación</small></span></button>
         <div id="componentPalette" class="palette-list panel-tools"></div>
       </div></aside>
@@ -179,7 +179,7 @@
           <section class="prop-section">
             <h3 class="prop-section-title">Identificación</h3>
             <div class="prop-line"><i class="ic" data-lucide="smartphone"></i><span class="prop-key">Tipo:</span><b>Pantalla</b></div>
-            <div class="prop-line"><i class="ic" data-lucide="layers"></i><span class="prop-key">Elemento IFML:</span><b>ViewContainer</b></div>
+            <div class="prop-line"><i class="ic" data-lucide="layers"></i><span class="prop-key">Elemento IFML:</span><b>Window</b></div>
             <div class="prop-line"><i class="ic" data-lucide="briefcase"></i><span class="prop-key">Nombre de negocio:</span><b id="screenBusiness"></b></div>
             <div class="prop-line"><i class="ic" data-lucide="hash"></i><span class="prop-key">Código:</span><b id="screenCode"></b></div>
             <div class="prop-line"><i class="ic" data-lucide="code"></i><span class="prop-key">Nombre técnico:</span><b id="screenTechnical"></b></div>
@@ -234,9 +234,9 @@
 <div id="saveErrorBackdrop" class="modal-backdrop hidden" role="presentation">
   <section class="modal" role="alertdialog" aria-modal="true" aria-labelledby="saveErrorTitle" aria-describedby="saveErrorText">
     <div class="dialog-icon"><i class="ic" data-lucide="circle-exclamation-point"></i></div>
-    <h2 id="saveErrorTitle" class="dialog-title">No se pudieron guardar tus cambios en el servidor</h2>
+    <h2 id="saveErrorTitle" class="dialog-title">No se pudieron guardar tus cambios</h2>
     <p id="saveErrorText" class="dialog-copy"></p>
-    <div class="dialog-buttons dialog-buttons-grid"><button id="saveErrorRetry" class="btn btn-primary dialog-btn-solo" type="button">Reintentar</button><button id="saveErrorBack" class="btn btn-secondary" type="button">Volver al lienzo</button><button id="saveErrorLeave" class="btn btn-secondary" type="button">Volver a Mis proyectos</button></div>
+    <div class="dialog-buttons dialog-buttons-column"><button id="saveErrorRetry" class="btn btn-primary" type="button">Reintentar</button><button id="saveErrorBack" class="btn btn-secondary" type="button">Volver al lienzo</button><button id="saveErrorLeave" class="btn btn-secondary" type="button">Volver a Mis proyectos</button></div>
   </section>
 </div>
 <div id="sessionBackdrop" class="modal-backdrop hidden" role="presentation">

@@ -5,7 +5,7 @@ export const SIZE = { defW: px('nodo-ancho'), defH: px('nodo-alto-min') };
 
 /* ---------- Componentes (HU14) y bloques (propuesta sin HU) ----------
    Nombres conocidos en la paleta; por debajo, el elemento IFML que representan (Spec IFML 1.0 §7.4, §8.1.4, §8.1.10).
-   Dos niveles: la pantalla (ViewContainer) contiene elementos sueltos y bloques; los bloques contienen elementos (parts).
+   Dos niveles: la pantalla (Window, hija de ViewContainer) contiene elementos sueltos y bloques; los bloques contienen elementos (parts).
    - in: dónde puede ir (screen o el tipo de bloque). Un campo es parte de un ViewComponent (§8.3.53) y un Form debe tener al menos uno (§8.4.4); que el campo solo viva en un Form es decisión de Croma, no de la spec: si se suelta
      en la pantalla, se crea un formulario. Un ViewComponent (contenido, bloques) va en la pantalla (§8.1.4); el contenido
      también va en una lista o ficha, donde es un VisualizationAttribute: muestra un atributo de su entidad (§8.3.58).

@@ -18,7 +18,7 @@ export async function openWorkspace(id) {
   if (!findProject(id)) return;
   session.projectId = id;
   beginEditing(findProject(id));
-  await offerDraft(findProject(id)); // si quedaron cambios en este navegador, se ofrece recuperarlos
+  if (!await offerDraft(findProject(id))) { session.projectId = null; return } // lo deja para después: sigue en Mis proyectos
   const project = findProject(id);
   showAppPage('workspace', { title: project.name, saved: true });
   componentId = null;

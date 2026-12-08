@@ -278,7 +278,7 @@
   --croma-duracion-demo: 7.5s;    /* ciclo de la demo del inicio de sesión */
   --croma-duracion-hormigas: .55s; /* contorno punteado en movimiento de la demo */
   --croma-curva-demo: cubic-bezier(.5, .05, .35, .95);
-  --croma-duracion-giro: 1s;      /* ícono que gira: «Guardando…» */
+  --croma-duracion-giro: 1.5s;      /* ícono que gira: «Guardando…» */
   --croma-duracion-guardando: 1.5s; /* demo: «Guardando…» antes de confirmar (servidor simulado) */
   --croma-duracion-aviso: 3.4s;   /* tiempo que se ve un aviso */
   --croma-duracion-aviso-accion: 8s; /* aviso con botón (p. ej. «Deshacer») */

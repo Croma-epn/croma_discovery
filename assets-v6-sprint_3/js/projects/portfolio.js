@@ -1,6 +1,6 @@
 // Página «Mis proyectos»: buscar, ordenar, cambiar de vista y acciones de cada proyecto.
 import { icon } from '../ui/icons.js';
-import { $, esc, initials, plural } from '../util.js';
+import { $, esc, initials, plural, dateTime } from '../util.js';
 import { prefs, userProjects } from '../store.js';
 import { closeMenus, toggleMenu, initSelectMenu } from '../ui/menus.js';
 import { showAppPage } from '../shell.js';
@@ -17,7 +17,7 @@ const cover = p => p.image
   : `<span class="cover-initials">${esc(initials(p.name))}</span>`;
 
 const meta = p => ({
-  date: new Date(p.updatedAt || p.createdAt).toLocaleDateString('es-EC', { day: '2-digit', month: 'short', year: 'numeric' }),
+  date: dateTime(p.updatedAt || p.createdAt),
   screens: plural(p.screens.length, 'pantalla', 'pantallas'),
 });
 
@@ -31,12 +31,12 @@ const card = (p, i) => { const m = meta(p); return `<article class="project-card
   <div class="project-cover">${cover(p)}</div>
   <div class="card-title-row"><h3>${esc(p.name)}</h3>${menu(p)}</div>
   <p class="desc">${esc(p.description || 'Sin descripción. Abre el proyecto para comenzar a modelar sus pantallas.')}</p>
-  <div class="card-meta"><span>Actualizado ${m.date}</span><span class="screen-count">${m.screens}</span></div></article>` };
+  <div class="card-meta"><span>Último guardado: ${m.date}</span><span class="screen-count">${m.screens}</span></div></article>` };
 
 const row = p => { const m = meta(p); return `<article class="project-row" role="button" tabindex="0" data-project="${esc(p.id)}">
   <div class="row-thumb">${cover(p)}</div>
   <div class="row-main"><h3>${esc(p.name)}</h3><p>${esc(p.description || 'Sin descripción.')}</p></div>
-  <div class="row-meta"><span>Actualizado ${m.date}</span><span class="screen-count">${m.screens}</span></div>
+  <div class="row-meta"><span>Último guardado: ${m.date}</span><span class="screen-count">${m.screens}</span></div>
   <div class="row-actions">${menu(p)}${icon('chevron-right', 'ic row-arrow')}</div></article>` };
 
 const createButton = () => `<button id="createProjectCard" class="create-card" type="button"><span class="create-plus">${icon('plus')}</span><strong>Crear proyecto</strong>${viewMode === 'list' ? icon('chevron-right') : ''}</button>`;

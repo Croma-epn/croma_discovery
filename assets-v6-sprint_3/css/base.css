@@ -78,5 +78,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: var
 @keyframes fadeDown { to { opacity: 0; transform: translateY(var(--croma-desplazamiento-entrada)); } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  /* iteration-count: 1 evita que una animación infinita (el ícono de «Guardando…») dé miles de vueltas por segundo */
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

@@ -16,6 +16,13 @@ export const token = name => getComputedStyle(document.documentElement).getPrope
 export const tokenMs = name => parseFloat(token(name)) * (token(name).endsWith('ms') ? 1 : 1000); // duración → ms
 export const tokenPx = name => parseFloat(token(name)) * (token(name).endsWith('rem') ? parseFloat(getComputedStyle(document.documentElement).fontSize) : 1); // medida → px
 
+// Fecha y hora «DD/MM/AAAA, HH:MM» (último guardado en la barra y en Mis proyectos).
+const pad = n => String(n).padStart(2, '0');
+export const dateTime = time => {
+  const d = new Date(time);
+  return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export const isEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);

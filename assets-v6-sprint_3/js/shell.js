@@ -1,5 +1,5 @@
 // Marco de la app: qué página se ve, barra superior (título, guardado) y menú de cuenta.
-import { $, initials, focusLater, tokenMs } from './util.js';
+import { $, initials, focusLater, tokenMs, dateTime } from './util.js';
 import { icon } from './ui/icons.js';
 import { onSaveStatus, currentProject, hasUnsavedChanges, startSaving, failSaving, saveChanges, discardChanges, keepDraft, dropDraft, findDraft, restoreDraft } from './store.js';
 import { closeMenus, toggleMenu } from './ui/menus.js';
@@ -34,12 +34,7 @@ export function renderAccount(user) {
 /* ---------- Guardado (HU07) ----------
    Junto al nombre del proyecto: el botón «Guardar», que en su mismo lugar muestra cómo va el guardado, y la hora del último
    guardado, siempre visible (entrevistas Sprint 3: comparan esa hora para confiar). */
-const pad = n => String(n).padStart(2, '0');
-const stamp = time => { // «DD/MM/AAAA, HH:MM»
-  const d = new Date(time);
-  return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
-const renderTime = () => { $('saveTime').textContent = `Último guardado: ${stamp(currentProject()?.updatedAt ?? Date.now())}` };
+const renderTime = () => { $('saveTime').textContent = `Último guardado: ${dateTime(currentProject()?.updatedAt ?? Date.now())}` };
 const BUTTON_STATES = {
   idle: { icon: 'save', text: 'Guardar' },
   saving: { icon: 'loader-circle', text: 'Guardando…' },
@@ -79,11 +74,12 @@ const answer = value => () => answerResolver?.(value);
    guardado que sigue a «Recuperar cambios» funciona (passNext) y el siguiente vuelve a fallar: el ciclo se repite.
    Con noBrowserBackup fallan el servidor y también el navegador: un intento falla y el siguiente funciona.
    Si el servidor no recibe los cambios, quedan en este navegador (copia local).
-   leaving: se guarda para salir («Guardar y salir»). Devuelve true si se puede seguir (se guardó, o se eligió salir). */
+   leaving: texto del botón para terminar de salir cuando se guarda para salir («Guardar y salir»): «Volver a Mis proyectos» o
+   «Cerrar sesión». Devuelve true si se puede seguir (se guardó, o se eligió salir). */
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms)); // editar mientras guarda no interrumpe el guardado
 const passNext = new Set(); // proyectos de la demo cuyo próximo guardado funciona
 let saving = false;
-async function saveNow(leaving = false) {
+async function saveNow(leaving = '') {
   const project = currentProject();
   if (!project || saving) return false;
   if (!hasUnsavedChanges()) { renderButton('done'); return true } // sin cambios no se simula un guardado: la hora no cambia
@@ -101,9 +97,9 @@ async function saveNow(leaving = false) {
 
 let go = { home() {}, login() {} }; // navegación que recibe initShell
 async function afterServerError(project, kept, leaving) {
-  $('saveErrorText').textContent = kept ? 'Quedaron guardados en este navegador. Intenta guardar más tarde.'
+  $('saveErrorText').textContent = kept ? 'Los cambios quedaron guardados en este navegador. Intenta guardar más tarde.'
     : 'Tampoco se pudieron guardar en este navegador. No cierres el proyecto e intenta otra vez.';
-  $('saveErrorLeave').textContent = kept ? 'Volver a Mis proyectos' : 'Salir sin guardar';
+  $('saveErrorLeave').textContent = kept ? leaving || 'Volver a Mis proyectos' : 'Salir sin guardar';
   $('saveErrorLeave').classList.toggle('btn-danger', !kept); // sin copia en el navegador, salir pierde los cambios
   $('saveErrorLeave').classList.toggle('btn-secondary', kept);
   const choice = await ask('saveErrorBackdrop', 'saveErrorRetry');
@@ -123,24 +119,25 @@ async function renewSession(project) {
   return false; // quien pidió guardar para salir no sigue: ya se salió
 }
 
-// Al abrir un proyecto: si quedaron cambios en este navegador, se ofrece recuperarlos. Devuelve true si se recuperaron.
+// Al abrir un proyecto: si quedaron cambios en este navegador, se ofrece recuperarlos.
+// Devuelve false si el estudiante lo deja para después (Esc o clic fuera): el proyecto no se abre.
 export async function offerDraft(project) {
   const draft = findDraft(project);
-  if (!draft) return false;
-  $('draftText').textContent = `Quedaron en este navegador el ${stamp(draft.at)}, sin guardarse en el servidor.`;
+  if (!draft) return true;
+  $('draftText').textContent = `Quedaron en este navegador el ${dateTime(draft.at)}, sin guardar.`;
   const choice = await ask('draftBackdrop', 'draftRestore');
-  if (choice === 'discard') dropDraft(project);
-  if (choice !== 'restore') return false; // «más tarde» (Escape o clic fuera): se ofrece otra vez la próxima vez
+  if (choice === 'later') return false; // se ofrece otra vez la próxima vez
+  if (choice === 'discard') { dropDraft(project); return true }
   restoreDraft(project, draft);
   passNext.add(project.id);
   return true;
 }
 
 // Antes de salir del proyecto (Mis proyectos, cerrar sesión): si hay cambios sin guardar, se pregunta qué hacer.
-async function confirmLeave() {
+async function confirmLeave(exit) {
   if (!hasUnsavedChanges()) return true;
   const choice = await ask('leaveBackdrop', 'leaveSave');
-  if (choice === 'save') return saveNow(true);
+  if (choice === 'save') return saveNow(exit);
   if (choice !== 'discard') return false;
   dropDraft(currentProject()); // «Salir sin guardar» descarta también la copia local
   discardChanges(currentProject());
@@ -167,12 +164,12 @@ export function initShell({ onHome, onLogout }) {
   // Con cambios sin guardar, el navegador pone su propio aviso al cerrar o recargar (los cambios ya están en la copia local).
   window.addEventListener('beforeunload', e => { if (hasUnsavedChanges()) e.preventDefault() });
 
-  $('brandHome').addEventListener('click', async () => { if (await confirmLeave()) onHome() });
+  $('brandHome').addEventListener('click', async () => { if (await confirmLeave('Volver a Mis proyectos')) onHome() });
   $('userMenuBtn').addEventListener('click', () => toggleMenu($('userMenuBtn')));
   $('logoutButton').addEventListener('click', async () => {
     closeMenus();
     // Con cambios sin guardar basta el diálogo de salir: dos diálogos seguidos estorban (entrevistas Sprint 3).
-    const confirmed = hasUnsavedChanges() ? await confirmLeave()
+    const confirmed = hasUnsavedChanges() ? await confirmLeave('Cerrar sesión')
       : await confirmDialog({ title: '¿Cerrar sesión?', message: 'Tus proyectos se mantienen guardados.', confirm: 'Cerrar sesión', cancel: 'Seguir aquí' });
     if (confirmed) onLogout();
   });
