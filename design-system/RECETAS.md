@@ -1,6 +1,6 @@
 # Recetas de componentes: prototipo → front (Tailwind v4)
 
-Generado con `npm run recetas` desde `./assets-v5-sprint_2/css/`: no editar a mano. Cada fila es un elemento del prototipo y las clases
+Generado con `npm run recetas` desde `./assets-v6-sprint_3/css/`: no editar a mano. Cada fila es un elemento del prototipo y las clases
 que el front debe poner en el elemento equivalente. Requiere `croma-tokens/tokens.css` y `croma-tokens/tailwind.css`.
 
 **Cómo leerla**
@@ -156,6 +156,7 @@ que el front debe poner en el elemento equivalente. Requiere `croma-tokens/token
 | `.dialog-title` | `mt-0 mx-0 mb-margen-sm estilo-titulo-xl tracking-subtitulo text-center` |
 | `.dialog-copy` | `estilo-parrafo-md text-texto-fuerte text-center` |
 | `.dialog-buttons` | `flex flex-wrap justify-center gap-separacion-sm mt-margen-2xl` |
+| `.dialog-buttons-column` | `grid` |
 
 ### Notificaciones
 
@@ -228,7 +229,7 @@ que el front debe poner en el elemento equivalente. Requiere `croma-tokens/token
 | `.app-shell` | `[min-height:100vh]` |
 | `.app-topbar` | `sticky top-0 z-(--croma-capa-encabezado) h-alto-encabezado flex items-center justify-between gap-separacion-lg [padding:0_clamp(var(--croma-relleno-xl),var(--croma-relleno-pagina-fluido),var(--croma-relleno-4xl))] bg-superficie border-b border-b-borde max-celular:gap-separacion-sm max-celular:py-0 max-celular:px-relleno-lg` |
 | `.topbar-left` | `flex-1 flex items-center gap-separacion-md min-w-0` |
-| `.topbar-right` | `flex-1 flex items-center justify-end gap-separacion-md max-celular:flex-none max-celular-xs:gap-separacion-sm` |
+| `.topbar-right` | `flex-1 flex items-center justify-end gap-separacion-md min-w-0 max-celular:flex-none max-celular-xs:gap-separacion-sm` |
 
 ### mismo ancho a cada lado: las vistas del proyecto quedan centradas
 
@@ -246,6 +247,20 @@ que el front debe poner en el elemento equivalente. Requiere `croma-tokens/token
 | Elemento del prototipo | Clases para el front |
 |---|---|
 | `.topbar-current .inline-edit` | `[width:min(100%,var(--croma-ancho-nombre-proyecto))] [margin:calc(-1_*_var(--croma-margen-xs))_calc(-1_*_var(--croma-margen-sm))] py-relleno-xs px-relleno-sm border border-transparent rounded-xs border-principal estilo-etiqueta-sm` |
+| `.save-btn` | `flex-none h-alto-control-mini py-0 px-relleno-sm` |
+| `.save-btn .save-labels` | `grid [justify-items:center]` |
+
+### «.save-btn» gana a «.btn > span», que lo volvía bloque y ponía los textos en fila
+
+| Elemento del prototipo | Clases para el front |
+|---|---|
+| `.save-labels > span` | `[grid-area:1_/_1] inline-flex items-center gap-separacion-sm` |
+| `.save-labels > [aria-hidden]` | `invisible max-celular:hidden` |
+| `.save-btn .ic` | `w-icono-sm h-icono-sm` |
+| `.save-btn[data-state="saving"] :not([aria-hidden]) > .ic` | `[animation:spin_var(--croma-duracion-giro)_linear_infinite]` |
+| `.save-btn[data-state="done"]` | `border-exito-borde bg-exito-fondo text-exito-texto` |
+| `.save-btn[data-state="error"]` | `border-error-borde bg-error-suave text-error` |
+| `.save-time` | `min-w-0 overflow-hidden text-texto-secundario estilo-nota-sm whitespace-nowrap text-ellipsis` |
 
 ### Menú de cuenta
 
@@ -386,6 +401,7 @@ que el front debe poner en el elemento equivalente. Requiere `croma-tokens/token
 | `.edit-project-modal .modal-head` | `mb-margen-lg` |
 | `.edit-project-modal .cover-preview` | `w-(--croma-portada-vista-ancho-amplio) h-(--croma-portada-vista-alto-amplio)` |
 | `.edit-project-modal .modal-actions` | `mt-margen-sm` |
+| `.save-text` | `max-celular:hidden` |
 | `.sort-btn` | `max-celular-sm:min-w-ancho-selector-sm max-celular-sm:py-0 max-celular-sm:px-relleno-md` |
 | `.sort-btn .sort-prefix` | `max-celular-sm:hidden` |
 | `.sort-btn .sort-icon` | `max-celular-sm:inline-block` |

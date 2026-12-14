@@ -2,14 +2,14 @@
 
 | Estado | Versión | Última actualización | Responsable |
 |---|---|---|---|
-| Listo para el front (falta el tag) | 1.0.0 | 2026-12-01 | Discovery de Croma |
+| Listo para el front | 2.1.0 | 2026-12-14 | Discovery de Croma |
 
 Guía para quien programa el front (Next.js, Tailwind v4, shadcn) y para la IA que lo ayude. Los valores están en
 `tokens.css`; este archivo dice qué token usar, dónde y con qué reglas. Si algo de aquí contradice a `tokens.css`, manda `tokens.css`.
 
-- Paquete: `croma-tokens`. Archivo: `node_modules/croma-tokens/assets-v5-sprint_2/css/tokens.css`.
+- Paquete: `croma-tokens`. Archivo: `node_modules/croma-tokens/assets-v6-sprint_3/css/tokens.css`.
 - Versión y cambios: `CHANGELOG.md` (en este mismo paquete).
-- Referencia visual: el prototipo `croma_v5-sprint_2.html` del repo Discovery.
+- Referencia visual: el prototipo `croma_v6-sprint_3.html` del repo Discovery.
 
 ## Reglas
 1. **Nunca escribas un valor.** Nada de hex, rgb, px ni rem en componentes, tampoco en clases sueltas de Tailwind (`text-[17px]`,
@@ -142,6 +142,18 @@ Variantes con nomenclatura `Propiedad=valor`. Cada combinación debe resolverse.
 
 **Aviso (toast):** fondo `oscuro-fondo`, texto `texto-invertido`, ícono `oscuro-acento`, `sombra-elevada`, `radio-tarjeta`.
 Ancho entre `ancho-aviso-min` y `ancho-aviso`; dura `duracion-aviso`, o `duracion-aviso-accion` si tiene botón.
+
+**Botón Guardar (HU07):** botón secundario sm de alto `alto-control-mini`; en su lugar muestra cómo va el guardado y no cambia
+de ancho (mide lo que su estado más largo). A su izquierda, la hora del último guardado en `estilo-nota-sm` y `texto-secundario`.
+
+| Estado | Ícono (Lucide) | Texto | Colores |
+|---|---|---|---|
+| Sin guardar | `save` / `Save` | Guardar | los del botón secundario |
+| Guardando | `loader-circle` / `LoaderCircle`, gira cada `duracion-giro` | Guardando… | los del botón secundario |
+| Guardado | `check` / `Check` | Ya todo está guardado (dura `duracion-aviso`) | fondo `exito-fondo`, borde `exito-borde`, texto `exito-texto` |
+| Error | `circle-exclamation-point` / `CircleExclamationPoint` | No se pudo guardar | fondo `error-suave`, borde `error-borde`, texto `error` |
+
+`duracion-guardando` es solo del prototipo (simula el servidor); el front no lo usa.
 
 **Íconos:** una sola biblioteca, **Lucide 1.72.0**. No se dibujan íconos propios.
 - Front: solo `lucide-react` (no `react-icons`). `size` con `icono-*`, `strokeWidth={1.5}` y `absoluteStrokeWidth`, para que

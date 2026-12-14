@@ -1,10 +1,24 @@
 # Registro de cambios: croma-tokens
 
-Fuente de verdad: `assets-v5-sprint_2/css/tokens.css`. Cada versión se publica con un tag `tokens-vX.Y.Z` y el front la instala con
+Fuente de verdad: `assets-v6-sprint_3/css/tokens.css`. Cada versión se publica con un tag `tokens-vX.Y.Z` y el front la instala con
 `npm install github:Croma-epn/croma_discovery#tokens-vX.Y.Z`.
 
 Etiquetas: **Agregado** · **Mejorado** · **Corregido** · **Eliminado**.
 Versión: mayor si se elimina o renombra un token, menor si se agrega, parche si solo cambia un valor.
+
+## 2.1.0 (2026-12-14)
+
+### Agregado
+- `duracion-giro` (1,5 s): una vuelta del ícono de «Guardando…» en el botón Guardar (HU07).
+- `duracion-guardando` (1,5 s): solo del prototipo, simula lo que tarda el servidor. El front no lo usa: ahí lo marca el servidor.
+- `RECETAS.md`: botón Guardar (`.save-btn` y sus estados) y hora del último guardado (`.save-time`).
+
+### Mejorado
+- La fuente de verdad pasa a `assets-v6-sprint_3/css/tokens.css` (prototipo del Sprint 3).
+
+### Lo que cambia en el front
+Reinstalar con el tag `tokens-v2.1.0` y cambiar la ruta del import de `assets-v5-sprint_2` a `assets-v6-sprint_3`, si se importa
+por ruta y no por `croma-tokens/tokens.css`.
 
 ## 2.0.0 (2026-12-03)
 

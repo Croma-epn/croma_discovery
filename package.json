@@ -1,10 +1,10 @@
 {
   "name": "croma-tokens",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Tokens de diseño de Croma (--croma-*) compartidos por el prototipo y el frontend",
   "private": true,
   "files": [
-    "assets-v5-sprint_2/css/tokens.css",
+    "assets-v6-sprint_3/css/tokens.css",
     "design-system/tailwind.css",
     "design-system/compat-front.css",
     "design-system/RECETAS.md",
@@ -12,7 +12,7 @@
     "design-system/DESIGN.md"
   ],
   "exports": {
-    "./tokens.css": "./assets-v5-sprint_2/css/tokens.css",
+    "./tokens.css": "./assets-v6-sprint_3/css/tokens.css",
     "./tailwind.css": "./design-system/tailwind.css",
     "./compat-front.css": "./design-system/compat-front.css"
   },
