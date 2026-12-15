@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Responsable |
 |---|---|---|---|
-| Listo para el front | 2.1.0 | 2026-12-14 | Discovery de Croma |
+| Listo para el front | 2.1.1 | 2026-12-14 | Discovery de Croma |
 
 Guía para quien programa el front (Next.js, Tailwind v4, shadcn) y para la IA que lo ayude. Los valores están en
 `tokens.css`; este archivo dice qué token usar, dónde y con qué reglas. Si algo de aquí contradice a `tokens.css`, manda `tokens.css`.
@@ -144,7 +144,9 @@ Variantes con nomenclatura `Propiedad=valor`. Cada combinación debe resolverse.
 Ancho entre `ancho-aviso-min` y `ancho-aviso`; dura `duracion-aviso`, o `duracion-aviso-accion` si tiene botón.
 
 **Botón Guardar (HU07):** botón secundario sm de alto `alto-control-mini`; en su lugar muestra cómo va el guardado y no cambia
-de ancho (mide lo que su estado más largo). A su izquierda, la hora del último guardado en `estilo-nota-sm` y `texto-secundario`.
+de ancho (mide lo que su estado más largo). A su izquierda, dos líneas centradas y siempre visibles, separadas `separacion-2xs`:
+la hora del último guardado en `estilo-nota-sm` y `texto-secundario`, y debajo «Si sales sin guardar, pierdes tus cambios» en
+`estilo-advertencia-sm` y `advertencia-texto`. Se ven completas: si falta espacio, se acorta el nombre del proyecto.
 
 | Estado | Ícono (Lucide) | Texto | Colores |
 |---|---|---|---|
@@ -152,6 +154,9 @@ de ancho (mide lo que su estado más largo). A su izquierda, la hora del último
 | Guardando | `loader-circle` / `LoaderCircle`, gira cada `duracion-giro` | Guardando… | los del botón secundario |
 | Guardado | `check` / `Check` | Ya todo está guardado (dura `duracion-aviso`) | fondo `exito-fondo`, borde `exito-borde`, texto `exito-texto` |
 | Error | `circle-exclamation-point` / `CircleExclamationPoint` | No se pudo guardar | fondo `error-suave`, borde `error-borde`, texto `error` |
+
+Si falla, se abre una ventana de error (diálogo con ícono `circle-exclamation-point`) con «Salir sin guardar» (peligro) y
+«Reintentar» (principal, con el foco); Esc o clic fuera solo la cierran.
 
 `duracion-guardando` es solo del prototipo (simula el servidor); el front no lo usa.
 

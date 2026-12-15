@@ -6,6 +6,21 @@ Fuente de verdad: `assets-v6-sprint_3/css/tokens.css`. Cada versión se publica 
 Etiquetas: **Agregado** · **Mejorado** · **Corregido** · **Eliminado**.
 Versión: mayor si se elimina o renombra un token, menor si se agrega, parche si solo cambia un valor.
 
+## 2.1.1 (2026-12-14)
+
+Sin cambios en los tokens: solo se actualizan las recetas y la guía del guardado manual (HU07).
+
+### Mejorado
+- `RECETAS.md`: hora del último guardado y aviso «Si sales sin guardar, pierdes tus cambios» en dos líneas junto al botón
+  Guardar (`.save-info` y `.save-warning`).
+- `DESIGN.md`: el botón Guardar describe el aviso y la ventana de error con «Reintentar» y «Salir sin guardar».
+
+### Eliminado
+- `RECETAS.md`: `.dialog-buttons-column`, que el prototipo ya no usa.
+
+### Lo que cambia en el front
+Reinstalar con el tag `tokens-v2.1.1` y seguir las recetas nuevas del guardado.
+
 ## 2.1.0 (2026-12-14)
 
 ### Agregado

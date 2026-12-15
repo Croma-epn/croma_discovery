@@ -51,8 +51,6 @@
 .dialog-title { margin: 0 0 var(--croma-margen-sm); font: var(--croma-estilo-titulo-xl); letter-spacing: var(--croma-interletrado-subtitulo); text-align: center; }
 .dialog-copy { font: var(--croma-estilo-parrafo-md); color: var(--croma-color-texto-fuerte); text-align: center; }
 .dialog-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--croma-separacion-sm); margin-top: var(--croma-margen-2xl); }
-/* Botones del mismo ancho en dos columnas; la acción principal va sola en su fila, centrada (diálogo de error al guardar) */
-.dialog-buttons-column { display: grid; } /* una opción debajo de otra, todas del mismo ancho (prueba Sprint 3) */
 
 /* Notificaciones */
 .toast-stack { position: fixed; right: var(--croma-margen-aviso); bottom: var(--croma-margen-aviso); z-index: var(--croma-capa-aviso); display: grid; gap: var(--croma-separacion-sm); pointer-events: none; }

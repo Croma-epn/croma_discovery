@@ -156,7 +156,6 @@ que el front debe poner en el elemento equivalente. Requiere `croma-tokens/token
 | `.dialog-title` | `mt-0 mx-0 mb-margen-sm estilo-titulo-xl tracking-subtitulo text-center` |
 | `.dialog-copy` | `estilo-parrafo-md text-texto-fuerte text-center` |
 | `.dialog-buttons` | `flex flex-wrap justify-center gap-separacion-sm mt-margen-2xl` |
-| `.dialog-buttons-column` | `grid` |
 
 ### Notificaciones
 
@@ -261,6 +260,15 @@ que el front debe poner en el elemento equivalente. Requiere `croma-tokens/token
 | `.save-btn[data-state="done"]` | `border-exito-borde bg-exito-fondo text-exito-texto` |
 | `.save-btn[data-state="error"]` | `border-error-borde bg-error-suave text-error` |
 | `.save-time` | `min-w-0 overflow-hidden text-texto-secundario estilo-nota-sm whitespace-nowrap text-ellipsis` |
+| `.save-info` | `flex flex-col items-center gap-separacion-2xs min-w-0` |
+| `.save-info small` | `max-w-full` |
+| `.topbar-right:has(.save-info:not(.hidden))` | `flex-none` |
+
+### en el lienzo, hora y aviso completos: si falta espacio se acorta el nombre del proyecto
+
+| Elemento del prototipo | Clases para el front |
+|---|---|
+| `.save-warning` | `overflow-hidden text-advertencia-texto estilo-advertencia-sm whitespace-nowrap text-ellipsis` |
 
 ### Menú de cuenta
 

@@ -1,8 +1,6 @@
 /* Solo para la prueba de usabilidad (Sprint 3, HU07). Quitar después: este archivo y su llamada en main.js.
    La prueba es virtual: el participante abre el link desde su equipo, así que la cuenta y los proyectos vienen en el prototipo.
-   Un proyecto por flujo: «Sistema de Tutorías» guarda bien; en «Biblioteca» falla el servidor (failsOnSave) y en «Cafetería»
-   vence la sesión (expiresSessionOnSave). En ambos, el guardado tras «Recuperar cambios» funciona y el siguiente vuelve a fallar.
-   En «Gimnasio» fallan el servidor y también la copia en el navegador (noBrowserBackup): un intento falla y el siguiente guarda.
+   «Sistema de Tutorías» guarda bien; en «Biblioteca» el servidor falla siempre (failsOnSave).
    Cada proyecto se crea una sola vez por navegador; lo que el participante haya hecho no se toca. */
 import { $, uid } from './util.js';
 import { db, persist, findUser } from './store.js';
@@ -24,12 +22,6 @@ const PROJECTS = [
   { name: 'Biblioteca', description: 'App para reservar libros de la biblioteca de la facultad', failsOnSave: true, screens: () => [
     screen(1, 'Catalogo', 'Catálogo', 60, 60),
     screen(2, 'Reserva', 'Reserva', 400, 60, [form('frmReserva', 'Formulario de reserva', [field('txtLibro', 'Libro'), field('txtFecha', 'Fecha'), button('btnReservar', 'Reservar')])])] },
-  { name: 'Cafetería', description: 'App para pedir el almuerzo en la cafetería de la facultad', expiresSessionOnSave: true, screens: () => [
-    screen(1, 'Menu', 'Menú del día', 60, 60),
-    screen(2, 'Pedido', 'Pedido', 400, 60, [form('frmPedido', 'Formulario de pedido', [field('txtPlato', 'Plato'), button('btnPedir', 'Pedir')])])] },
-  { name: 'Gimnasio', description: 'App para reservar turnos en el gimnasio de la facultad', noBrowserBackup: true, screens: () => [
-    screen(1, 'Turnos', 'Turnos disponibles', 60, 60),
-    screen(2, 'Reserva', 'Reserva de turno', 400, 60, [form('frmTurno', 'Formulario de reserva', [field('txtHora', 'Hora'), button('btnReservar', 'Reservar')])])] },
 ];
 
 // El login ya trae las credenciales de prueba: el participante solo pulsa «Iniciar sesión».

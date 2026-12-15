@@ -4,7 +4,7 @@ import { icon } from '../ui/icons.js';
 import { $, uid } from '../util.js';
 import { session, findProject, currentProject, beginEditing, markChanged } from '../store.js';
 import { showToast } from '../ui/feedback.js';
-import { showAppPage, offerDraft } from '../shell.js';
+import { showAppPage } from '../shell.js';
 import * as model from './model.js';
 import * as canvas from './canvas.js';
 import * as properties from './properties.js';
@@ -14,11 +14,10 @@ let componentId = null;
 const findScreen = id => currentProject().screens.find(s => s.id === id);
 const pickedComponent = () => (componentId && model.findComponent(findScreen(session.screenId) ?? {}, componentId)) || null;
 
-export async function openWorkspace(id) {
+export function openWorkspace(id) {
   if (!findProject(id)) return;
   session.projectId = id;
   beginEditing(findProject(id));
-  if (!await offerDraft(findProject(id))) { session.projectId = null; return } // lo deja para después: sigue en Mis proyectos
   const project = findProject(id);
   showAppPage('workspace', { title: project.name, saved: true });
   componentId = null;

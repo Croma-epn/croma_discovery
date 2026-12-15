@@ -23,12 +23,8 @@ export function beginEditing(project) {
   snapshot = JSON.stringify(project);
   setStatus('clean', false);
 }
-// Un cambio en el proyecto abierto: queda sin guardar en el servidor, pero se copia al instante en este navegador
-// (copia local), para recuperarlo si se cierra la pestaña, se cuelga el navegador o se apaga el equipo.
-export function markChanged() {
-  keepDraft(currentProject());
-  setStatus('unsaved', true);
-}
+// Un cambio en el proyecto abierto: queda sin guardar hasta que el estudiante guarde.
+export const markChanged = () => setStatus('unsaved', true);
 export const startSaving = () => setStatus('saving');
 export const failSaving = () => setStatus('error');
 // Guarda el proyecto abierto. Si falla, los cambios siguen sin guardar.
@@ -37,36 +33,14 @@ export function saveChanges(project) {
   project.updatedAt = Date.now();
   if (!persist()) { project.updatedAt = previous; failSaving(); return false }
   snapshot = JSON.stringify(project);
-  dropDraft(project);
   setStatus('saved', false);
   return true;
 }
-// Salir sin guardar en el servidor: el proyecto vuelve a lo último guardado (la copia local, si hay, se conserva).
+// Salir sin guardar: el proyecto vuelve a lo último guardado.
 export function discardChanges(project) {
-  replaceProject(project, snapshot && JSON.parse(snapshot));
+  const index = db.projects.indexOf(project);
+  if (index >= 0 && snapshot) db.projects[index] = JSON.parse(snapshot);
   setStatus('clean', false);
-}
-const replaceProject = (project, data) => {
-  const index = project ? db.projects.indexOf(project) : -1;
-  if (index >= 0 && data) db.projects[index] = data;
-};
-
-/* Copia local: los cambios que el servidor no recibió quedan en este navegador, también al cerrar sesión, hasta guardarlos
-   o descartarlos. Se ofrece recuperarla al abrir el proyecto. Con noBrowserBackup (demo) el navegador no puede guardarla. */
-const draftKey = project => `draft-${project.id}`;
-export const keepDraft = project => Boolean(project) && !project.noBrowserBackup && write(draftKey(project), JSON.stringify({ at: Date.now(), project }));
-export function dropDraft(project) { try { localStorage.removeItem(PREFIX + draftKey(project)) } catch { /* sin acceso: nada que borrar */ } }
-// La copia local del proyecto, si es más nueva que lo guardado en el servidor.
-export function findDraft(project) {
-  try {
-    const draft = JSON.parse(read(draftKey(project)));
-    return draft?.at > project.updatedAt ? draft : null;
-  } catch { return null }
-}
-// «Recuperar cambios»: el proyecto toma la copia local y queda con cambios pendientes de guardar.
-export function restoreDraft(project, draft) {
-  replaceProject(project, draft.project);
-  markChanged();
 }
 
 // Preferencias de vista. La primera opción de `allowed` es el valor por defecto.
