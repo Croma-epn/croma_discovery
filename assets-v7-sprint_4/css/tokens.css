@@ -300,6 +300,8 @@
   --croma-desplazamiento-entrada: var(--croma-espacio-8);     /* modales y tarjetas */
   --croma-desplazamiento-aviso: var(--croma-espacio-8);       /* avisos */
   --croma-desplazamiento-desplegable: calc(-1 * var(--croma-espacio-4)); /* menús y mensajes de error */
+  --croma-desplazamiento-lengueta: .625rem;   /* lengüetas para mostrar un panel */
+  --croma-desplazamiento-oculto: 105%;        /* panel flotante escondido fuera de la vista */
   /* Efectos */
   --croma-desenfoque-velo: 3px;   /* fondo detrás de un modal */
   --croma-brillo-hover: 1.07;     /* «Crear proyecto» al pasar el mouse */
@@ -316,6 +318,10 @@
   --croma-lienzo-vista-x: 112px;             /* desplazamiento inicial de la vista */
   --croma-lienzo-vista-y: 80px;
   --croma-lienzo-margen-vista: 72px;         /* si una pantalla queda más cerca del borde, la vista la centra */
+  --croma-lienzo-zoom-min: .5;               /* HU12: zoom mínimo, máximo y paso de los botones (como v3) */
+  --croma-lienzo-zoom-max: 1.6;
+  --croma-lienzo-zoom-paso: .1;
+  --croma-lienzo-zoom-ajuste-max: 1.15;      /* «Ajustar al contenido» no agranda más que esto */
   /* Pantalla en el lienzo: medidas verticales. Las usan workspace.css y model.js (NODE) para calcular el alto */
   --croma-nodo-ancho: 300px;                                                  /* ancho de toda pantalla nueva (px: coordenada del modelo) */
   --croma-nodo-alto-min: 5rem;                                                /* pantalla sin componentes (80px con letra de 16px; crece con su texto) */
@@ -327,7 +333,7 @@
   --croma-nodo-bloque-arriba: var(--croma-espacio-4);        /* relleno superior de un bloque */
   --croma-nodo-bloque-abajo: var(--croma-espacio-8);         /* relleno inferior de un bloque */
   --croma-nodo-vacio: var(--croma-tamano-24);                                  /* bloque sin elementos */
-  --croma-nodo-pie: var(--croma-tamano-16);                                    /* aire bajo el último componente (solo model.js) */
+  --croma-nodo-pie: var(--croma-tamano-40);                                    /* bajo el último componente, lugar para la papelera (solo model.js) */
 
   /* Cajas cuadradas: íconos con fondo, logo y avatares */
   --croma-caja-xs: var(--croma-tamano-28);          /* logo de la barra superior */
@@ -335,6 +341,10 @@
   --croma-caja-md: var(--croma-tamano-40);          /* logo, ícono de la paleta, avatar del menú */
   --croma-caja-lg: var(--croma-tamano-44);          /* ícono de diálogo y de Propiedades vacío */
   --croma-caja-xl: var(--croma-tamano-56);          /* ícono del lienzo vacío */
+  --croma-caja-borrar: var(--croma-tamano-24);      /* botón de borrar de una pantalla */
+  --croma-caja-borrar-sm: var(--croma-tamano-20);   /* botón de borrar de un componente */
+  --croma-ancho-zoom: var(--croma-tamano-44);       /* porcentaje de zoom */
+  --croma-alto-separador: var(--croma-tamano-24);   /* línea entre grupos de botones de los controles del lienzo */
 
   /* Anchos de contenido */
   --croma-ancho-pagina: 92.5rem;
@@ -355,6 +365,7 @@
   --croma-ancho-aviso-min: 14.5rem;
   --croma-ancho-aviso: 24.5rem;
   --croma-ancho-selector: 8rem;          /* desplegable «Ordenar por» */
+  --croma-ancho-selector-archivo: 16rem; /* desplegable de archivos del código generado */
   --croma-ancho-selector-sm: 7rem;
   --croma-ancho-nombre-proyecto: 26.25rem;   /* nombre editable en la barra superior */
   --croma-ancho-busqueda: 16rem;
@@ -410,6 +421,11 @@
   /* Espacio de trabajo */
   --croma-ancho-barra: 5.25rem;      /* barra de íconos */
   --croma-ancho-paleta: 15.5rem;    /* Herramientas y Capas */
+  --croma-ancho-lengueta: 2.125rem;  /* lengüeta para mostrar un panel oculto */
+  --croma-alto-lengueta: 8.25rem;
+  --croma-ancho-plegar: 1.625rem;    /* botón para ocultar un panel */
+  --croma-alto-plegar: 3.25rem;
+  --croma-relleno-sufijo: 2.75rem;   /* espacio para el contador dentro de un cuadro de Propiedades */
   --croma-ancho-propiedades: 18.75rem;
 
   /* Rejilla de proyectos: columnas por punto de quiebre (ver @media al final) */
@@ -454,6 +470,8 @@
   --croma-dominio-contrasena-min: 6;          /* HU01: caracteres mínimos de la contraseña (valor del prototipo; la HU no fija el número) */
   --croma-dominio-usuario-nombre-max: 100;     /* HU01: caracteres del nombre completo */
   --croma-dominio-busqueda-max: 150;           /* HU06: caracteres del texto de búsqueda de proyectos */
+  --croma-dominio-pantalla-texto-max: 20;      /* HU15: nombre de negocio, código y nombre técnico de la pantalla (como v3) */
+  --croma-dominio-componente-texto-max: 30;    /* HU15: texto visible y nombre técnico del componente (como v3) */
   --croma-dominio-portada-max-mb: 4;           /* HU05, HU09: peso máximo de la portada */
   --croma-dominio-portada-lado-max: 1000;      /* HU05, HU09: lado mayor, en píxeles de imagen, al reducir la portada */
   --croma-dominio-portada-calidad: .82;        /* HU05, HU09: calidad JPEG de la portada reducida (0 a 1) */

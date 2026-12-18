@@ -46,7 +46,7 @@ export function registerModal(backdrop, onDismiss) {
   backdrop.addEventListener('click', e => { if (e.target === backdrop) onDismiss() });
 }
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || e.defaultPrevented) return; // ya cerró un menú (menus.js)
   const open = [...dismissers].find(([backdrop]) => isOpen(backdrop));
   open?.[1]();
 });

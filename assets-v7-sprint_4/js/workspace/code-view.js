@@ -1,5 +1,5 @@
 /* Código generado (HU22), vista previa (HU26) y descarga (HU24), en un modal sobre el lienzo.
-   Un archivo a la vez, como «Vista» o como «Código», nunca los dos juntos (discovery/sprint-4/sintesis.md, insight 8).
+   Un archivo a la vez: el código a la izquierda y su vista a la derecha (profesor, entrevista Sprint 4, P17).
    El código es de solo lectura: para cambiarlo se cambia el modelo y se vuelve a generar. */
 import { $, focusLater } from '../util.js';
 import { session, currentProject } from '../store.js';
@@ -17,14 +17,8 @@ function showFile(name) {
 }
 // Elegir un archivo: desde el desplegable o desde un enlace del index.html en la vista.
 function pickFile(name) {
-  mountSelect($('codeFileHost'), { id: 'codeFile', options: files.map(f => ({ value: f.name, label: f.label })), value: name, onSelect: showFile });
+  mountSelect($('codeFileHost'), { id: 'codeFile', options: files.map(f => ({ value: f.name, label: f.label })), value: name, onSelect: showFile, ariaLabel: 'Archivo' });
   showFile(name);
-}
-function showSource(source) {
-  $('codeShowPreview').setAttribute('aria-pressed', String(!source));
-  $('codeShowSource').setAttribute('aria-pressed', String(source));
-  $('codePreview').classList.toggle('hidden', source);
-  $('codeSource').classList.toggle('hidden', !source);
 }
 
 // Empieza por la pantalla seleccionada en el lienzo; si no hay, por la primera.
@@ -32,12 +26,20 @@ function openCode() {
   const project = currentProject();
   files = generateProject(project);
   $('codeTitle').textContent = project.name;
-  showSource(false);
   pickFile((files.find(f => f.screenId === session.screenId) ?? files[1]).name);
   showModal($('codeBackdrop'));
   focusLater('codeFile');
 }
 const closeCode = () => hideModal($('codeBackdrop'));
+
+async function copyCode() {
+  try {
+    await navigator.clipboard.writeText($('codeSource').textContent);
+    showToast('Código copiado.');
+  } catch {
+    showToast('No se pudo copiar. Selecciona el código y usa Ctrl+C.', { icon: 'info' });
+  }
+}
 
 function download() {
   const folder = folderName(currentProject());
@@ -53,9 +55,8 @@ export function initCodeView() {
   $('generateButton').addEventListener('click', openCode);
   $('closeCode').addEventListener('click', closeCode);
   registerModal($('codeBackdrop'), closeCode);
-  $('codeShowPreview').addEventListener('click', () => showSource(false));
-  $('codeShowSource').addEventListener('click', () => showSource(true));
   $('downloadCode').addEventListener('click', download);
+  $('copyCode').addEventListener('click', copyCode);
   // La vista no ejecuta scripts (sandbox): los enlaces del index.html cambian el archivo mostrado en vez de navegar.
   $('codePreview').addEventListener('load', () => $('codePreview').contentDocument?.addEventListener('click', e => {
     const href = e.target.closest('a[href]')?.getAttribute('href');

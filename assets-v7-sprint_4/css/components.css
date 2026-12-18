@@ -36,6 +36,11 @@
 .menu-item.danger, .menu-item.danger .ic { color: var(--croma-color-error); }
 .menu-item.danger:hover { background: var(--croma-color-error-suave); }
 
+/* Botón de borrar (como v3): ícono gris que se pone rojo al apuntar */
+.del-btn { display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--croma-radio-xs); background: none; color: var(--croma-color-texto-secundario); line-height: 1; transition: opacity var(--croma-duracion-rapida), background var(--croma-duracion-rapida); }
+.del-btn:hover { background: var(--croma-color-error-suave); color: var(--croma-color-error); }
+.del-btn:focus-visible { outline: var(--croma-foco-ancho) solid var(--croma-color-error); outline-offset: var(--croma-foco-separacion); opacity: 1; }
+
 /* Modal */
 .modal-backdrop { position: fixed; inset: 0; z-index: var(--croma-capa-modal); display: grid; place-items: center; padding: var(--croma-relleno-2xl); background: var(--croma-color-velo); backdrop-filter: blur(var(--croma-desenfoque-velo)); animation: fadeIn var(--croma-duracion-rapida) var(--croma-curva); }
 .modal { width: min(100%, var(--croma-ancho-modal)); padding: var(--croma-relleno-2xl); background: var(--croma-color-superficie); border-radius: var(--croma-radio-modal); box-shadow: var(--croma-sombra-modal); animation: fadeUp var(--croma-duracion-normal) var(--croma-curva); }

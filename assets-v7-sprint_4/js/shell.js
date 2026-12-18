@@ -15,13 +15,13 @@ export function showAuthPage(name) {
   closeMenus();
 }
 
-// title: texto de la barra superior. projectTools: muestra «Generar código», «Guardar» y la hora del último guardado.
-export function showAppPage(name, { title, projectTools = false }) {
+// title: texto de la barra superior. saved: muestra el botón «Guardar», la hora del último guardado y «Generar código».
+export function showAppPage(name, { title, saved = false }) {
   AUTH_PAGES.forEach(p => page(p).classList.add('hidden'));
   $('appShell').classList.remove('hidden');
   APP_PAGES.forEach(p => page(p).classList.toggle('hidden', p !== name));
   $('breadcrumbCurrent').textContent = title;
-  ['generateButton', 'saveInfo', 'saveButton'].forEach(id => $(id).classList.toggle('hidden', !projectTools));
+  ['saveInfo', 'saveActions'].forEach(id => $(id).classList.toggle('hidden', !saved));
   closeMenus();
 }
 

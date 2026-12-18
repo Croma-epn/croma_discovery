@@ -1,10 +1,9 @@
 /* Generación de código (HU22) sin interfaz, según discovery/sprint-4/mapeo-ifml-html.md:
    - un HTML por pantalla, llamado por su código (VC-01 → vc-01.html), y un index.html con un enlace a cada una (HU24);
    - cada elemento del modelo produce un solo elemento HTML, con su nombre técnico como id: lo modelado y nada más;
-   - el estilo es solo un enlace a Bootstrap, sin clases, para cambiar de biblioteca tocando la cabecera (HU25). */
+   - sin hoja de estilos: el estilo no es parte del modelo de interacción; cada usuario agrega el suyo. */
 import { esc } from '../util.js';
 
-const BOOTSTRAP = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css';
 const indent = text => text.replace(/^/gm, '  ');
 
 const ELEMENTS = {
@@ -19,7 +18,6 @@ const page = (title, body) => `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>${esc(title)}</title>
-<link rel="stylesheet" href="${BOOTSTRAP}">
 </head>
 <body>
 <main>${body ? `\n${indent(body)}\n` : ''}</main>

@@ -22,7 +22,10 @@
 /* Guardado (HU07), a la derecha junto a la cuenta: primero la hora del último guardado, siempre visible, y después el botón,
    que muestra en su lugar cómo va el guardado. El botón mide lo que su estado más largo: cada estado (ícono + texto) ocupa
    la misma celda, centrado, y solo se ve el actual, así no cambia de ancho */
-.save-btn, .generate-btn { flex: none; height: var(--croma-alto-control-mini); padding: 0 var(--croma-relleno-sm); }
+.save-actions { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--croma-separacion-md); } /* «Guardar» y «Generar código», del mismo ancho */
+.save-btn, .generate-btn { height: var(--croma-alto-control-mini); padding: 0 var(--croma-relleno-sm); }
+.generate-btn { border-color: var(--croma-color-borde-principal); background: var(--croma-color-principal-suave); color: var(--croma-color-principal-oscuro); } /* morado suave: «Guardar» resalta más cuando hay cambios */
+.generate-btn:hover:not(:disabled) { border-color: var(--croma-color-principal); }
 .save-btn .save-labels { display: grid; justify-items: center; } /* «.save-btn» gana a «.btn > span», que lo volvía bloque y ponía los textos en fila */
 .save-labels > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: var(--croma-separacion-sm); }
 .save-labels > [aria-hidden] { visibility: hidden; }
@@ -161,7 +164,7 @@
 @media (max-width: 47.5rem) {
   .app-topbar { gap: var(--croma-separacion-sm); padding: 0 var(--croma-relleno-lg); }
   .topbar-right { flex: none; } /* en celular el espacio va al nombre del proyecto */
-  .save-labels > [aria-hidden], .save-text, .generate-btn .generate-text { display: none; } /* en celular los botones quedan con su ícono; el de guardar también cambia con el estado */
+  .save-labels > [aria-hidden], .save-text, .generate-btn .generate-text { display: none; } /* en celular el botón queda con su ícono, que también cambia con el estado */
 
   
   
@@ -178,7 +181,8 @@
 }
 @media (max-width: 30rem) {
   .topbar-brand strong { display: none; } /* queda el logo: más espacio para el nombre del proyecto */
-  .topbar-left, .topbar-right:has(.save-info:not(.hidden)) { flex: 0 1 auto; } /* en el lienzo no cabe todo: nombre, hora y aviso se recortan con «…» */
+  .topbar-left { min-width: var(--croma-caja-xs); overflow: hidden; } /* el logo no se tapa: si falta espacio, se recortan el nombre, la hora y el aviso */
+  .topbar-right:has(.save-info:not(.hidden)) { flex-shrink: 1; min-width: 0; }
   .sort-btn { min-width: var(--croma-ancho-selector-sm); padding: 0 var(--croma-relleno-md); }
   .sort-btn .sort-prefix { display: none; }
   .sort-btn .sort-icon { display: inline-block; }

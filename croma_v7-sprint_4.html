@@ -108,8 +108,7 @@
       <div class="topbar-current"><strong id="breadcrumbCurrent">Mis proyectos</strong></div>
     </div>
     <div class="topbar-right">
-      <button id="generateButton" class="btn btn-secondary btn-sm generate-btn hidden" type="button" aria-label="Generar código"><i class="ic" data-lucide="code"></i><span class="generate-text">Generar código</span></button>
-      <div id="saveInfo" class="save-info hidden"><small id="saveTime" class="save-time"></small><small class="save-warning">Si sales sin guardar, pierdes tus cambios</small></div><button id="saveButton" class="btn btn-secondary btn-sm save-btn hidden" type="button" data-state="idle" title="Guardar (Ctrl+S)" aria-live="polite"><i class="ic" data-lucide="save"></i><span class="save-labels"><span>Guardar</span></span></button>
+      <div id="saveInfo" class="save-info hidden"><small id="saveTime" class="save-time"></small><small class="save-warning">Si sales sin guardar, pierdes tus cambios</small></div><div id="saveActions" class="save-actions hidden"><button id="saveButton" class="btn btn-secondary btn-sm save-btn" type="button" data-state="idle" title="Guardar (Ctrl+S)" aria-live="polite"><i class="ic" data-lucide="save"></i><span class="save-labels"><span>Guardar</span></span></button><button id="generateButton" class="btn btn-sm generate-btn" type="button" aria-label="Generar código"><i class="ic" data-lucide="code"></i><span class="generate-text">Generar código</span></button></div>
       <div class="user-menu-wrap">
         <button id="userMenuBtn" class="user-avatar-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenu" title="Mi cuenta"><span id="accountAvatar">ES</span></button>
         <div id="userMenu" class="menu user-menu hidden" role="menu" aria-label="Cuenta">
@@ -165,35 +164,45 @@
         <div id="componentPalette" class="palette-list panel-tools"></div>
       </div></aside>
       <section class="canvas-wrap" aria-label="Lienzo del modelo">
+        <button id="collapsePalette" class="mini-collapse collapse-left" type="button" aria-expanded="true" aria-label="Ocultar herramientas" title="Ocultar herramientas"><i class="ic" data-lucide="chevron-left"></i></button>
+        <button id="expandPalette" class="edge-tab edge-tab-palette" type="button" aria-label="Mostrar herramientas" title="Mostrar herramientas"><i class="ic" data-lucide="wrench"></i><span>Herramientas</span></button>
+        <button id="collapseProperties" class="mini-collapse collapse-right" type="button" aria-expanded="true" aria-label="Ocultar propiedades" title="Ocultar propiedades"><i class="ic" data-lucide="chevron-right"></i></button>
+        <button id="expandProperties" class="edge-tab edge-tab-properties" type="button" aria-label="Mostrar propiedades" title="Mostrar propiedades"><i class="ic" data-lucide="sliders-horizontal"></i><span>Propiedades</span></button>
         <div id="canvasViewport" class="canvas-viewport">
           <div id="canvasWorld" class="canvas-world"></div>
           <div id="canvasEmpty" class="canvas-empty"><div class="empty-icon"><i class="ic" data-lucide="smartphone"></i></div><h3>Tu modelo empieza aquí</h3><p>Haz clic o arrastra «Pantalla» desde «Herramientas» para colocar la primera pantalla.</p></div>
         </div>
+        <div class="canvas-controls"><button id="zoomOut" type="button" aria-label="Reducir zoom" title="Reducir zoom"><i class="ic" data-lucide="zoom-out"></i></button><span id="zoomLabel" class="zoom-label">100%</span><button id="zoomIn" type="button" aria-label="Aumentar zoom" title="Aumentar zoom"><i class="ic" data-lucide="zoom-in"></i></button><span class="controls-sep" aria-hidden="true"></span><button id="fitCanvas" type="button" aria-label="Ajustar al contenido" title="Ajustar al contenido"><i class="ic" data-lucide="maximize"></i></button></div>
         <div class="canvas-status"><i class="ic" data-lucide="grid-2x2"></i> Lienzo de modelado · <span id="canvasScreenCount">0 elementos</span></div>
       </section>
       <aside class="properties"><div class="properties-inner">
-        <div class="panel-head"><h2 class="panel-title">Propiedades</h2></div>
-        <div id="propertiesEmpty" class="properties-empty"><div class="empty-icon"><i class="ic" data-lucide="smartphone"></i></div><h3>Sin selección</h3><p>Selecciona una pantalla o un componente en el lienzo para ver sus propiedades.</p></div>
+        <div class="panel-head"><h2 class="panel-title">Propiedades de elemento</h2><button id="closePropertiesPanel" class="mini-collapse props-close" type="button" aria-label="Ocultar propiedades" title="Ocultar propiedades"><i class="ic" data-lucide="x"></i></button></div>
+        <div id="propertiesEmpty" class="properties-empty"><div class="empty-icon"><i class="ic" data-lucide="smartphone"></i></div><h3>Sin selección</h3><p>Selecciona un elemento en el lienzo para ver y editar sus propiedades. Espacio + arrastrar mueve el lienzo.</p></div>
         <div id="propertiesBody" class="properties-form hidden">
-        <!-- Solo lectura: las propiedades se muestran como texto, no se editan -->
+                <!-- Una pantalla (como v3): su tipo y su elemento IFML arriba, luego Identificación. Se ocultan los bloques de v3 que no
+             entran: pantalla inicial (HU13), tamaño (redimensionar, HU11), Alinear y la selección de varias pantallas -->
         <div id="screenProps" class="prop-stack">
+          <div class="prop-type-group">
+            <div class="prop-type">Tipo: <b><i class="ic" data-lucide="smartphone"></i>Pantalla</b></div>
+            <div class="prop-type">Elemento IFML: <b>Window</b></div>
+          </div>
           <section class="prop-section">
             <h3 class="prop-section-title">Identificación</h3>
-            <div class="prop-line"><i class="ic" data-lucide="smartphone"></i><span class="prop-key">Tipo:</span><b>Pantalla</b></div>
-            <div class="prop-line"><i class="ic" data-lucide="layers"></i><span class="prop-key">Elemento IFML:</span><b>Window</b></div>
-            <div class="prop-line"><i class="ic" data-lucide="briefcase"></i><span class="prop-key">Nombre de negocio:</span><b id="screenBusiness"></b></div>
-            <div class="prop-line"><i class="ic" data-lucide="hash"></i><span class="prop-key">Código:</span><b id="screenCode"></b></div>
-            <div class="prop-line"><i class="ic" data-lucide="code"></i><span class="prop-key">Nombre técnico:</span><b id="screenTechnical"></b></div>
-            <div class="prop-line"><i class="ic" data-lucide="move-horizontal"></i><span class="prop-key">Ancho:</span><b id="screenWidth"></b></div>
+            <div class="prop-field"><label for="screenBusiness"><i class="ic" data-lucide="briefcase"></i> Nombre de negocio <span class="req">*</span></label><div class="input-suffix"><input id="screenBusiness" data-limit="dominio-pantalla-texto-max" placeholder="Inicio de sesión" required autocomplete="off"><span><span id="screenBusinessCount">0</span>/<span data-limit-value="dominio-pantalla-texto-max"></span></span></div><small id="screenBusinessError" class="field-error"></small></div>
+            <div class="prop-field"><label for="screenCode"><i class="ic" data-lucide="hash"></i> Código <span class="req">*</span></label><div class="input-suffix"><input id="screenCode" data-limit="dominio-pantalla-texto-max" placeholder="VC-01" required autocomplete="off"><span><span id="screenCodeCount">0</span>/<span data-limit-value="dominio-pantalla-texto-max"></span></span></div><small id="screenCodeError" class="field-error"></small></div>
+            <div class="prop-field"><label for="screenTechnical"><i class="ic" data-lucide="code"></i> Nombre técnico <span class="req">*</span></label><div class="input-suffix"><input id="screenTechnical" data-limit="dominio-pantalla-texto-max" placeholder="PantallaInicio" required autocomplete="off"><span><span id="screenTechnicalCount">0</span>/<span data-limit-value="dominio-pantalla-texto-max"></span></span></div><small id="screenTechnicalError" class="field-error"></small></div>
           </section>
         </div>
+        <!-- Un componente (como v3), sin «Cambiar tipo», «Datos» ni «Ubicación» (reordenar, HU16) -->
         <div id="componentProps" class="prop-stack hidden">
+          <div class="prop-type-group">
+            <div class="prop-type">Tipo: <b><span id="componentIcon"></span><span id="componentKind"></span></b></div>
+            <div class="prop-type">Elemento IFML: <b id="componentIfml"></b></div>
+          </div>
           <section class="prop-section">
             <h3 class="prop-section-title">Identificación</h3>
-            <div class="prop-line"><span id="componentIcon"><i class="ic" data-lucide="rectangle-horizontal"></i></span><span class="prop-key">Tipo:</span><b id="componentKind"></b></div>
-            <div class="prop-line"><i class="ic" data-lucide="layers"></i><span class="prop-key">IFML:</span><b id="componentIfml"></b></div>
-            <div class="prop-line"><i class="ic" data-lucide="type"></i><span class="prop-key">Texto visible:</span><b id="componentText"></b></div>
-            <div class="prop-line"><i class="ic" data-lucide="code"></i><span class="prop-key">Nombre técnico:</span><b id="componentName"></b></div>
+            <div class="prop-field"><label for="componentText"><i class="ic" data-lucide="type"></i> Texto visible <span class="req">*</span></label><div class="input-suffix"><input id="componentText" data-limit="dominio-componente-texto-max" placeholder="Correo" required autocomplete="off"><span><span id="componentTextCount">0</span>/<span data-limit-value="dominio-componente-texto-max"></span></span></div><small id="componentTextError" class="field-error"></small></div>
+            <div class="prop-field"><label for="componentName"><i class="ic" data-lucide="code"></i> Nombre técnico <span class="req">*</span></label><div class="input-suffix"><input id="componentName" data-limit="dominio-componente-texto-max" placeholder="txtCorreo" required autocomplete="off"><span><span id="componentNameCount">0</span>/<span data-limit-value="dominio-componente-texto-max"></span></span></div><small id="componentNameError" class="field-error"></small></div>
           </section>
         </div>
         </div>
@@ -219,19 +228,20 @@
 <div id="codeBackdrop" class="modal-backdrop hidden" role="presentation">
   <section class="modal code-modal" role="dialog" aria-modal="true" aria-labelledby="codeTitle">
     <div class="modal-head">
-      <div><span class="eyebrow">Código generado</span><h2 id="codeTitle"></h2></div>
+      <h2>Código generado <span class="crumb-sep" aria-hidden="true">/</span> <span id="codeTitle" class="code-project"></span></h2>
       <button id="closeCode" class="icon-btn" type="button" aria-label="Cerrar" title="Cerrar"><i class="ic" data-lucide="x"></i></button>
     </div>
     <div class="code-toolbar">
-      <div class="code-file"><label for="codeFile">Archivo</label><div id="codeFileHost" class="toolbar-dropdown"></div></div>
-      <div class="view-toggle" role="group" aria-label="Mostrar">
-        <button id="codeShowPreview" type="button" aria-pressed="true"><i class="ic" data-lucide="eye"></i>Vista</button>
-        <button id="codeShowSource" type="button" aria-pressed="false"><i class="ic" data-lucide="code"></i>Código</button>
-      </div>
+      <div id="codeFileHost" class="toolbar-dropdown"></div>
+      <button id="downloadCode" class="btn btn-primary btn-sm" type="button"><i class="ic" data-lucide="download"></i>Descargar .zip</button>
     </div>
-    <iframe id="codePreview" class="code-pane" title="Vista del archivo generado" sandbox="allow-same-origin"></iframe>
-    <pre id="codeSource" class="code-pane code-source hidden"><code></code></pre>
-    <div class="modal-actions"><button id="downloadCode" class="btn btn-primary" type="button"><i class="ic" data-lucide="download"></i>Descargar .zip</button></div>
+    <div class="code-panes">
+      <div class="code-box">
+        <button id="copyCode" class="btn btn-secondary btn-sm code-copy" type="button"><i class="ic" data-lucide="copy"></i>Copiar</button>
+        <pre id="codeSource" class="code-pane code-source" aria-label="Código del archivo"><code></code></pre>
+      </div>
+      <iframe id="codePreview" class="code-pane" title="Vista del archivo" sandbox="allow-same-origin"></iframe>
+    </div>
   </section>
 </div>
 

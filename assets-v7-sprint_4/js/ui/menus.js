@@ -24,12 +24,14 @@ export function openMenu(trigger) { closeMenus(); setMenu(trigger, true) }
 export function toggleMenu(trigger) { isExpanded(trigger) ? setMenu(trigger, false) : openMenu(trigger) }
 
 document.addEventListener('click', e => openTriggers().forEach(t => { if (!t.parentElement.contains(e.target)) setMenu(t, false) }));
+// En captura, antes que los modales: si había un menú abierto, Escape solo cierra el menú (no el modal que lo contiene).
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || !openTriggers().length) return;
   const owner = openTriggers().find(t => t.parentElement.contains(document.activeElement));
   closeMenus();
   owner?.focus();
-});
+  e.preventDefault();
+}, true);
 
 /* Menú de opción única (role=menuitemradio) navegable con flechas, Inicio y Fin; salta las opciones ocultas (.hidden).
    Devuelve una función para marcar la opción elegida. */
