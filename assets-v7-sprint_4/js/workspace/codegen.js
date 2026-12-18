@@ -1,6 +1,7 @@
 /* Generación de código (HU22) sin interfaz, según discovery/sprint-4/mapeo-ifml-html.md:
    - un HTML por pantalla, llamado por su código (VC-01 → vc-01.html), y un index.html con un enlace a cada una (HU24);
-   - cada elemento del modelo produce un solo elemento HTML, con su nombre técnico como id: lo modelado y nada más;
+   - cada elemento del modelo produce un solo elemento HTML, con su nombre técnico como id: lo modelado y nada más
+     (solo un <br> tras cada rótulo y cada campo, como el formulario básico de W3Schools, para que se lean uno debajo del otro);
    - sin hoja de estilos: el estilo no es parte del modelo de interacción; cada usuario agrega el suyo. */
 import { esc } from '../util.js';
 
@@ -9,7 +10,7 @@ const indent = text => text.replace(/^/gm, '  ');
 const ELEMENTS = {
   paragraph: c => `<p id="${esc(c.name)}">${esc(c.text)}</p>`,
   form: c => `<form id="${esc(c.name)}" aria-label="${esc(c.text)}">\n${indent(c.parts.map(element).join('\n'))}\n</form>`,
-  textbox: c => `<label for="${esc(c.name)}">${esc(c.text)}</label>\n<input type="text" id="${esc(c.name)}" name="${esc(c.name)}">`,
+  textbox: c => `<label for="${esc(c.name)}">${esc(c.text)}</label><br>\n<input type="text" id="${esc(c.name)}" name="${esc(c.name)}"><br>`,
 };
 const element = c => ELEMENTS[c.kind](c);
 
